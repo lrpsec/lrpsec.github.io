@@ -84,7 +84,8 @@
     "game-launcher": "games",
     "music-player": "music"
   };
-  var LIVE = APPS.filter(function (app) { return !app.comingSoon; });
+  var ROTATE_SKIP = { games: true, home: true, keyboard: true };
+  var ROTATE = APPS.filter(function (app) { return !app.comingSoon && !ROTATE_SKIP[app.id]; });
   var grid = document.getElementById("apps-grid");
   var panel = document.getElementById("app-panel");
   if (!grid || !panel || !APPS.length) return;
@@ -149,7 +150,7 @@
   }
 
   function liveIndexOf(id) {
-    for (var i = 0; i < LIVE.length; i++) if (LIVE[i].id === id) return i;
+    for (var i = 0; i < ROTATE.length; i++) if (ROTATE[i].id === id) return i;
     return -1;
   }
 
@@ -175,9 +176,9 @@
   }
 
   function showApp(i, animate) {
-    if (!LIVE.length) return;
-    index = (i + LIVE.length) % LIVE.length;
-    var app = LIVE[index];
+    if (!ROTATE.length) return;
+    index = (i + ROTATE.length) % ROTATE.length;
+    var app = ROTATE[index];
     var label = appName(app);
     if (nameEl) {
       nameEl.textContent = label;
@@ -196,7 +197,7 @@
   function restart() {
     if (timer) window.clearInterval(timer);
     timer = null;
-    if (!motionOk() || LIVE.length < 2 || document.hidden) return;
+    if (!motionOk() || ROTATE.length < 2 || document.hidden) return;
     timer = window.setInterval(function () {
       showApp(index + 1, true);
     }, ROTATE_MS);
@@ -592,6 +593,6 @@
   renderFaq();
   var bootId = resolveId((location.hash || "").replace(/^#/, ""));
   if (bootId && byId(bootId)) openApp(bootId, false, false);
-  else showApp(0, false);
+  if (liveIndexOf(bootId) < 0) showApp(0, false);
   restart();
 })();
