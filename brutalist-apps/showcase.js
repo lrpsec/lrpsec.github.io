@@ -199,9 +199,17 @@
   function restart() {
     if (timer) window.clearInterval(timer);
     timer = null;
-    if (!motionOk() || ROTATE.length < 2 || document.hidden) return;
+    if (!motionOk() || !showcaseReady || ROTATE.length < 2 || document.hidden) return;
     timer = window.setInterval(function () {
-      showApp(index + 1, true);
+      var next = (index + 1) % ROTATE.length;
+      var tries = 0;
+      while (tries < ROTATE.length && !isDecoded(mockupPath(ROTATE[next].id))) {
+        loadDecoded(mockupPath(ROTATE[next].id));
+        next = (next + 1) % ROTATE.length;
+        tries++;
+      }
+      if (tries >= ROTATE.length) return;
+      showApp(next, true);
     }, ROTATE_MS);
   }
 
@@ -233,10 +241,14 @@
 
   document.documentElement.addEventListener("lrpsec-theme", function () {
     updateThemeLabels();
-    showApp(index, false);
-    var open = panel.getAttribute("data-open");
-    if (open && byId(open)) renderShots(byId(open));
-    if (lightbox && !lightbox.hidden) showLightboxShot();
+    Promise.all(currentThemePanelUrls().map(function (url) {
+      return loadDecoded(url).catch(function () { return null; });
+    })).then(function () {
+      showApp(index, false);
+      var open = panel.getAttribute("data-open");
+      if (open && byId(open)) renderShots(byId(open));
+      if (lightbox && !lightbox.hidden) showLightboxShot();
+    });
   });
 
   function soonLabel() {
@@ -301,12 +313,87 @@
   }
 
   function shotPath(appId, shot) {
-    return "assets/screens/" + appId + "-" + shot.file + ".png?v=1";
+    return "assets/screens/" + appId + "-" + shot.file + ".png?v=2";
   }
 
-  function mockupPath(appId) {
-    var tone = themeName() === "BLACK" ? "dark" : "light";
-    return "assets/mockups/" + appId + "-" + tone + ".png?v=2";
+  var MOCKUP_V = "3";
+  var decodedImgs = Object.create(null);
+  var decodeWait = Object.create(null);
+  var showcaseReady = false;
+
+  function mockupPath(appId, tone) {
+    if (!tone) tone = themeName() === "BLACK" ? "dark" : "light";
+    return "assets/mockups/" + appId + "-" + tone + ".png?v=" + MOCKUP_V;
+  }
+
+  function loadDecoded(url) {
+    if (decodedImgs[url]) return Promise.resolve(decodedImgs[url]);
+    if (decodeWait[url]) return decodeWait[url];
+    var im = new Image();
+    im.alt = "";
+    decodeWait[url] = new Promise(function (resolve, reject) {
+      im.onload = function () {
+        var p = im.decode ? im.decode() : Promise.resolve();
+        p.then(function () {
+          decodedImgs[url] = im;
+          resolve(im);
+        }, reject);
+      };
+      im.onerror = function () {
+        delete decodeWait[url];
+        reject(new Error("load failed"));
+      };
+      im.src = url;
+    });
+    return decodeWait[url];
+  }
+
+  function isDecoded(url) {
+    return !!decodedImgs[url];
+  }
+
+  function isKnownMissingPanel(app, shot) {
+    if (!app || !shot) return true;
+    if (app.id === "calculator" && shot.row === "mobile") return true;
+    if ((app.id === "home" || app.id === "keyboard") && shot.row === "mobile") return true;
+    return false;
+  }
+
+  function allRotatorUrls() {
+    var urls = [];
+    for (var i = 0; i < ROTATE.length; i++) {
+      urls.push(mockupPath(ROTATE[i].id, "light"));
+      urls.push(mockupPath(ROTATE[i].id, "dark"));
+    }
+    return urls;
+  }
+
+  function currentThemePanelUrls() {
+    var urls = [];
+    for (var i = 0; i < APPS.length; i++) {
+      var app = APPS[i];
+      if (app.comingSoon) continue;
+      var list = shots(app);
+      for (var j = 0; j < list.length; j++) {
+        if (isKnownMissingPanel(app, list[j])) continue;
+        urls.push(shotPath(app.id, list[j]));
+      }
+    }
+    return urls;
+  }
+
+  function attachDecoded(el, src) {
+    el.src = src;
+    el.setAttribute("data-src", src);
+    el.onerror = function () {
+      el.classList.remove("is-ready");
+      if (el.parentNode) el.parentNode.removeChild(el);
+    };
+    var p = el.decode ? el.decode() : Promise.resolve();
+    return p.then(function () {
+      el.classList.add("is-ready");
+      return el;
+    });
   }
 
   function showShowcaseMockup(app, animate) {
@@ -314,29 +401,30 @@
     var src = mockupPath(app.id);
     var current = shotEl.querySelector("img.shot-current") || shotEl.querySelector("img:not(.shot-leave)");
     if (current && current.getAttribute("data-src") === src) return;
-
-    function prep(el) {
-      el.alt = "";
-      el.decoding = "async";
-      el.setAttribute("data-src", src);
-      el.onerror = function () {
-        if (el.parentNode) el.parentNode.removeChild(el);
-      };
-      el.src = src;
+    if (!isDecoded(src)) {
+      loadDecoded(src);
+      return;
     }
 
     if (!current || !animate || !motionOk()) {
       shotEl.querySelectorAll("img").forEach(function (el) { el.parentNode.removeChild(el); });
       var img = document.createElement("img");
       img.className = "shot-current";
-      prep(img);
+      img.alt = "";
       shotEl.appendChild(img);
+      attachDecoded(img, src).catch(function () {});
       return;
     }
 
     var incoming = document.createElement("img");
-    incoming.className = "shot-enter";
-    prep(incoming);
+    incoming.className = "shot-enter is-ready";
+    incoming.alt = "";
+    incoming.src = src;
+    incoming.setAttribute("data-src", src);
+    incoming.onerror = function () {
+      incoming.classList.remove("is-ready");
+      if (incoming.parentNode) incoming.parentNode.removeChild(incoming);
+    };
     current.classList.remove("shot-current");
     current.classList.add("shot-leave");
     shotEl.appendChild(incoming);
@@ -350,7 +438,14 @@
     }
     incoming.addEventListener("animationend", finish);
     current.addEventListener("animationend", finish);
-    window.setTimeout(finish, 400);
+    window.setTimeout(finish, 450);
+  }
+
+  function preloadShowcase() {
+    var urls = allRotatorUrls().concat(currentThemePanelUrls());
+    return Promise.all(urls.map(function (url) {
+      return loadDecoded(url).catch(function () { return null; });
+    }));
   }
 
   function renderShots(app) {
@@ -392,22 +487,26 @@
       frame.appendChild(ph);
       btn.appendChild(frame);
 
-      var probe = new Image();
-      probe.onload = function () {
-        if (!btn.isConnected) return;
-        var img = document.createElement("img");
-        img.src = probe.src;
-        img.alt = alt;
-        img.decoding = "async";
-        ph.hidden = true;
-        frame.appendChild(img);
-      };
-      probe.onerror = function () {
-        if (!btn.isConnected) return;
-        if (ph.parentNode !== frame) frame.appendChild(ph);
+      ph.hidden = true;
+      if (isKnownMissingPanel(app, shot)) {
         ph.hidden = false;
-      };
-      probe.src = shotPath(app.id, shot);
+      } else {
+        var url = shotPath(app.id, shot);
+        loadDecoded(url).then(function () {
+          if (!btn.isConnected) return;
+          var img = document.createElement("img");
+          img.alt = alt;
+          frame.appendChild(img);
+          return attachDecoded(img, url).then(function () {
+            if (!btn.isConnected) return;
+            ph.hidden = true;
+          });
+        }).catch(function () {
+          if (!btn.isConnected) return;
+          if (ph.parentNode !== frame) frame.appendChild(ph);
+          ph.hidden = false;
+        });
+      }
 
       btn.addEventListener("click", function () {
         openLightbox(app, i);
@@ -480,30 +579,34 @@
     }
     if (lbImg) {
       lbImg.hidden = true;
+      lbImg.classList.remove("is-ready");
       lbImg.removeAttribute("src");
       lbImg.alt = alt;
     }
     var token = ++lbState.token;
-    var probe = new Image();
-    probe.onload = function () {
-      if (lbState.token !== token) return;
-      if (lbImg) {
-        lbImg.src = probe.src;
+    var url = shotPath(app.id, shot);
+    if (isKnownMissingPanel(app, shot)) {
+      if (lbPh) lbPh.hidden = false;
+    } else {
+      loadDecoded(url).then(function () {
+        if (lbState.token !== token || !lbImg) return;
         lbImg.alt = alt;
         lbImg.hidden = false;
-      }
-      if (lbPh) lbPh.hidden = true;
-    };
-    probe.onerror = function () {
-      if (lbState.token !== token) return;
-      if (lbImg) {
-        lbImg.hidden = true;
-        lbImg.removeAttribute("src");
-        lbImg.alt = alt;
-      }
-      if (lbPh) lbPh.hidden = false;
-    };
-    probe.src = shotPath(app.id, shot);
+        return attachDecoded(lbImg, url).then(function () {
+          if (lbState.token !== token) return;
+          if (lbPh) lbPh.hidden = true;
+        });
+      }).catch(function () {
+        if (lbState.token !== token) return;
+        if (lbImg) {
+          lbImg.hidden = true;
+          lbImg.classList.remove("is-ready");
+          lbImg.removeAttribute("src");
+          lbImg.alt = alt;
+        }
+        if (lbPh) lbPh.hidden = false;
+      });
+    }
   }
 
   function openLightbox(app, index) {
@@ -675,8 +778,11 @@
   });
 
   renderFaq();
-  var bootId = resolveId((location.hash || "").replace(/^#/, ""));
-  if (bootId && byId(bootId)) openApp(bootId, false, false);
-  if (liveIndexOf(bootId) < 0) showApp(0, false);
-  restart();
+  preloadShowcase().then(function () {
+    showcaseReady = true;
+    var bootId = resolveId((location.hash || "").replace(/^#/, ""));
+    if (bootId && byId(bootId)) openApp(bootId, false, false);
+    if (liveIndexOf(bootId) < 0) showApp(0, false);
+    restart();
+  });
 })();
