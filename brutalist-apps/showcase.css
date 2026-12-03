@@ -400,6 +400,17 @@ a.page-title:focus-visible {
   outline: none;
 }
 
+.faq-item summary.glitch-target:hover > .glitch-fx,
+.faq-item summary.glitch-target:focus-visible > .glitch-fx {
+  animation: none;
+}
+
+.faq-item summary.glitch-target.is-glitching > .glitch-fx,
+.faq-item summary.glitch-target.is-glitching:hover > .glitch-fx,
+.faq-item summary.glitch-target.is-glitching:focus-visible > .glitch-fx {
+  animation: glitch-hover 0.26s steps(2, jump-end) 1;
+}
+
 .faq-item[open] summary {
   border-bottom: 1px solid var(--ink);
 }
@@ -975,6 +986,12 @@ body.lb-open {
   .faq-body {
     transition: none !important;
     transform: none !important;
+  }
+
+  .faq-item summary.glitch-target.is-glitching > .glitch-fx,
+  .faq-item summary.glitch-target.is-glitching:hover > .glitch-fx,
+  .faq-item summary.glitch-target.is-glitching:focus-visible > .glitch-fx {
+    animation: none !important;
   }
 
   .app-tile:hover > .glitch-fx,

@@ -684,27 +684,27 @@
     window.scrollTo({ top: top, behavior: motionOk() ? "smooth" : "auto" });
   }
 
-  function scrollYToShow(top, height) {
-    var viewH = window.innerHeight;
-    var y = window.scrollY;
-    if (height >= viewH) return top;
-    if (top < y) return top;
-    if (top + height > y + viewH) return top + height - viewH;
-    return y;
+  function headerOffset() {
+    var head = document.querySelector(".masthead");
+    var h = head ? head.getBoundingClientRect().height : 0;
+    return Math.ceil(h) + 8;
+  }
+
+  function scrollToFrame(top) {
+    scrollToY(top - headerOffset());
   }
 
   function scrollPanelIntoView(finalHeight) {
     var rect = panel.getBoundingClientRect();
     var top = rect.top + window.scrollY;
-    var h = finalHeight != null ? finalHeight : rect.height;
-    scrollToY(scrollYToShow(top, h));
+    scrollToFrame(top);
   }
 
-  function scrollBackToTile() {
-    var el = lastButton || grid;
-    if (!el) return;
-    var rect = el.getBoundingClientRect();
-    scrollToY(scrollYToShow(rect.top + window.scrollY, rect.height));
+  function scrollBackToAppsGrid() {
+    var start = document.getElementById("apps-title") || grid;
+    if (!start) return;
+    var top = start.getBoundingClientRect().top + window.scrollY;
+    scrollToFrame(top);
   }
 
   function openApp(id, pushHash) {
@@ -744,7 +744,7 @@
       catch (err) { close.focus(); }
     }
     function afterLayout() {
-      scrollToY(scrollYToShow(panelTop, to));
+      scrollToFrame(panelTop);
     }
     if (typeof requestAnimationFrame === "function") {
       requestAnimationFrame(afterLayout);
@@ -773,10 +773,33 @@
         try { lastButton.focus({ preventScroll: true }); }
         catch (err) { lastButton.focus(); }
       }
+      function afterClose() {
+        scrollBackToAppsGrid();
+      }
+      if (typeof requestAnimationFrame === "function") {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(afterClose);
+        });
+      } else {
+        afterClose();
+      }
     }
     var from = panel.getBoundingClientRect().height;
     runPanelHeight(from, 0, 0, -12, finish);
-    scrollBackToTile();
+  }
+
+  function glitchFaqSummary(item) {
+    if (!motionOk()) return;
+    var summary = item.querySelector("summary");
+    if (!summary) return;
+    summary.classList.remove("is-glitching");
+    summary.getBoundingClientRect();
+    summary.classList.add("is-glitching");
+    if (summary._glitchTimer) clearTimeout(summary._glitchTimer);
+    summary._glitchTimer = setTimeout(function () {
+      summary.classList.remove("is-glitching");
+      summary._glitchTimer = 0;
+    }, 280);
   }
 
   function animateFaqBody(item, body, opening) {
@@ -784,6 +807,7 @@
       clearTimeout(item._faqTimer);
       item._faqTimer = 0;
     }
+    glitchFaqSummary(item);
     var from = body.getBoundingClientRect().height;
     if (opening) {
       item.setAttribute("open", "");
