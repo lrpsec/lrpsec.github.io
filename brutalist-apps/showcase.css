@@ -594,6 +594,19 @@ a.page-title:focus-visible {
   grid-template-columns: minmax(0, 1fr);
   width: 100%;
   max-width: 280px;
+  justify-self: end;
+}
+
+.shot-row-mobile .shot-frame {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto 0;
+}
+
+.shot-row-mobile .shot-frame img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
 }
 
 .shot-item {

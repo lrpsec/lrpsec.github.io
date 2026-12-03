@@ -219,7 +219,7 @@
   }
 
   function shotPath(appId, shot) {
-    return "assets/screens/" + appId + "-" + shot.file + ".png?v=2";
+    return "assets/devices/" + appId + "-" + shot.file + ".png?v=1";
   }
 
   var decodedImgs = Object.create(null);
@@ -246,10 +246,24 @@
   }
 
   function isKnownMissingPanel(app, shot) {
-    if (!app || !shot) return true;
-    if (app.id === "calculator" && shot.row === "mobile") return true;
-    if ((app.id === "home" || app.id === "keyboard") && shot.row === "mobile") return true;
     return false;
+  }
+
+  function alignPanelDevices() {
+    var board = panel.querySelector(".shot-board");
+    if (!board) return;
+    var mob = board.querySelector(".shot-row-mobile img.is-ready");
+    if (!mob) return;
+    mob.style.maxHeight = "";
+    mob.style.width = "100%";
+    if (board.classList.contains("shot-board-single")) return;
+    var desk = board.querySelector(".shot-row-desktop img.is-ready");
+    if (!desk) return;
+    var cap = Math.floor(desk.getBoundingClientRect().height * 0.87);
+    if (cap > 0 && mob.getBoundingClientRect().height > cap) {
+      mob.style.width = "auto";
+      mob.style.maxHeight = cap + "px";
+    }
   }
 
   function currentThemePanelUrls() {
@@ -338,6 +352,7 @@
           return attachDecoded(img, url).then(function () {
             if (!btn.isConnected) return;
             ph.hidden = true;
+            alignPanelDevices();
           });
         }).catch(function () {
           if (!btn.isConnected) return;
@@ -600,6 +615,7 @@
   });
 
   window.addEventListener("hashchange", applyHash);
+  window.addEventListener("resize", alignPanelDevices);
 
   document.documentElement.addEventListener("lrpsec-lang", function () {
     renderOutlinks();
