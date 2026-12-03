@@ -671,6 +671,7 @@ a.page-title:focus-visible {
 
 .shot-frame:has(img) {
   aspect-ratio: auto;
+  border: 0;
 }
 
 .shot-frame img {
