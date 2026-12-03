@@ -678,8 +678,33 @@
     }, MOTION_MS);
   }
 
-  function scrollPanelIntoView() {
-    panel.scrollIntoView({ block: "nearest", behavior: motionOk() ? "smooth" : "auto" });
+  function scrollToY(y) {
+    var top = Math.max(0, y);
+    if (Math.abs(window.scrollY - top) < 1) return;
+    window.scrollTo({ top: top, behavior: motionOk() ? "smooth" : "auto" });
+  }
+
+  function scrollYToShow(top, height) {
+    var viewH = window.innerHeight;
+    var y = window.scrollY;
+    if (height >= viewH) return top;
+    if (top < y) return top;
+    if (top + height > y + viewH) return top + height - viewH;
+    return y;
+  }
+
+  function scrollPanelIntoView(finalHeight) {
+    var rect = panel.getBoundingClientRect();
+    var top = rect.top + window.scrollY;
+    var h = finalHeight != null ? finalHeight : rect.height;
+    scrollToY(scrollYToShow(top, h));
+  }
+
+  function scrollBackToTile() {
+    var el = lastButton || grid;
+    if (!el) return;
+    var rect = el.getBoundingClientRect();
+    scrollToY(scrollYToShow(rect.top + window.scrollY, rect.height));
   }
 
   function openApp(id, pushHash) {
@@ -695,26 +720,37 @@
     var closing = panel.getAttribute("data-closing");
     var already = !panel.hidden && !closing;
     if (already && panel.getAttribute("data-open") === id) {
-      scrollPanelIntoView();
+      scrollPanelIntoView(measurePanelHeight());
       return;
     }
     var from = 0;
     var fromY = -12;
     if (!panel.hidden) {
       from = panel.getBoundingClientRect().height;
-      fromY = already ? 0 : 0;
+      fromY = 0;
     }
     panel.removeAttribute("data-closing");
     renderPanel(app);
     panel.hidden = false;
     panel.setAttribute("data-open", id);
     var to = measurePanelHeight();
+    var panelTop = panel.getBoundingClientRect().top + window.scrollY;
     runPanelHeight(from, to, fromY, 0, function () {
       clearPanelAnimStyles();
     });
-    scrollPanelIntoView();
     var close = panel.querySelector(".panel-close");
-    if (close) close.focus();
+    if (close) {
+      try { close.focus({ preventScroll: true }); }
+      catch (err) { close.focus(); }
+    }
+    function afterLayout() {
+      scrollToY(scrollYToShow(panelTop, to));
+    }
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(afterLayout);
+    } else {
+      afterLayout();
+    }
   }
 
   function closePanel() {
@@ -733,10 +769,14 @@
       grid.querySelectorAll(".app-tile").forEach(function (b) {
         b.setAttribute("aria-pressed", "false");
       });
-      if (lastButton) lastButton.focus();
+      if (lastButton) {
+        try { lastButton.focus({ preventScroll: true }); }
+        catch (err) { lastButton.focus(); }
+      }
     }
     var from = panel.getBoundingClientRect().height;
     runPanelHeight(from, 0, 0, -12, finish);
+    scrollBackToTile();
   }
 
   function animateFaqBody(item, body, opening) {
