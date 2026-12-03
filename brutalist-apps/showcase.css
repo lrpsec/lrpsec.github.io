@@ -720,7 +720,8 @@ a.page-title:focus-visible {
   margin-inline: auto 0;
 }
 
-.shot-row-mobile .shot-frame:has(img) {
+.shot-row-mobile .shot-frame:has(img),
+.shot-row-mobile .shot-frame.has-img {
   width: fit-content;
 }
 
@@ -774,7 +775,8 @@ a.page-title:focus-visible {
   aspect-ratio: 390 / 674;
 }
 
-.shot-frame:has(img) {
+.shot-frame:has(img),
+.shot-frame.has-img {
   aspect-ratio: auto;
   border: 0;
 }
@@ -846,6 +848,115 @@ a.page-title:focus-visible {
   margin-inline: auto;
 }
 
+@media (max-width: 800px) {
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: stretch;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 20px;
+  }
+
+  .hero-link {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .shot-board:not(.shot-board-single) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(280px, 34%));
+    align-items: end;
+    gap: 16px;
+  }
+
+  .shot-board:not(.shot-board-single) .shot-row-desktop,
+  .shot-board:not(.shot-board-single) .shot-row-mobile {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .shot-board:not(.shot-board-single) .shot-row-mobile {
+    width: auto;
+    max-width: 100%;
+    height: 0;
+    min-height: 100%;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-item,
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-btn,
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame {
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    background: transparent;
+  }
+
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-item {
+    height: 87%;
+  }
+
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-btn {
+    height: 100%;
+  }
+
+  .shot-board:not(.shot-board-single) .shot-row-desktop .shot-frame:has(img),
+  .shot-board:not(.shot-board-single) .shot-row-desktop .shot-frame.has-img,
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame:has(img),
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame.has-img {
+    border: 0;
+    aspect-ratio: auto;
+    overflow: visible;
+    background: transparent;
+  }
+
+  .shot-board:not(.shot-board-single) .shot-row-desktop .shot-frame:has(img),
+  .shot-board:not(.shot-board-single) .shot-row-desktop .shot-frame.has-img {
+    width: 100%;
+  }
+
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame:has(img),
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame.has-img {
+    width: auto;
+    height: 100%;
+    margin-inline: 0;
+  }
+
+  .shot-board:not(.shot-board-single) .shot-row-desktop .shot-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: bottom right;
+  }
+
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame:not(:has(img)):not(.has-img) {
+    height: 100%;
+    width: auto;
+    aspect-ratio: 390 / 674;
+  }
+}
 
 body.lb-open {
   overflow: hidden;

@@ -257,8 +257,10 @@
     var mob = board.querySelector(".shot-row-mobile img.is-ready");
     if (!mob) return;
     mob.style.maxHeight = "";
-    mob.style.width = "100%";
+    mob.style.width = "";
     if (board.classList.contains("shot-board-single")) return;
+    if (window.matchMedia("(max-width: 800px)").matches) return;
+    mob.style.width = "100%";
     var desk = board.querySelector(".shot-row-desktop img.is-ready");
     if (!desk) return;
     var cap = Math.floor(desk.getBoundingClientRect().height * 0.87);
@@ -292,7 +294,10 @@
     el.setAttribute("data-src", src);
     el.onerror = function () {
       el.classList.remove("is-ready");
-      if (el.parentNode) el.parentNode.removeChild(el);
+      if (el.parentNode) {
+        el.parentNode.classList.remove("has-img");
+        el.parentNode.removeChild(el);
+      }
     };
     var p = el.decode ? el.decode() : Promise.resolve();
     return p.then(function () {
@@ -358,6 +363,7 @@
           frame.appendChild(img);
           return attachDecoded(img, url).then(function () {
             if (!btn.isConnected) return;
+            frame.classList.add("has-img");
             ph.hidden = true;
             alignPanelDevices();
           });
