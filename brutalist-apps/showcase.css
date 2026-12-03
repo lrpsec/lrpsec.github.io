@@ -169,6 +169,8 @@ a.page-title:focus-visible {
 .apps-grid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 12px;
 }
 
@@ -186,6 +188,9 @@ a.page-title:focus-visible {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 13px;
+  height: 100%;
+  box-sizing: border-box;
+  min-height: 0;
 }
 
 .app-tile > .glitch-fx {
@@ -195,6 +200,8 @@ a.page-title:focus-visible {
   justify-content: flex-start;
   gap: 10px;
   width: 100%;
+  height: 100%;
+  min-height: 0;
   pointer-events: none;
 }
 
@@ -206,12 +213,30 @@ a.page-title:focus-visible {
   mask: var(--icon) center / contain no-repeat;
 }
 
+.app-tile-label {
+  position: relative;
+  width: 100%;
+  height: calc(2 * 1.15em);
+  min-height: calc(2 * 1.15em);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
 .app-tile-name {
   text-align: center;
   line-height: 1.15;
+  width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .app-tile-soon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1.15em;
   font-size: 9px;
   letter-spacing: 0.08em;
   line-height: 1.15;
@@ -497,7 +522,7 @@ a.page-title:focus-visible {
 }
 
 .showcase-icon-wrap {
-  --icon: url("../assets/apps/clock.svg");
+  --icon: url("../assets/apps/book-reader.svg");
   margin-bottom: 10px;
 }
 
@@ -519,6 +544,25 @@ a.page-title:focus-visible {
 .showcase-name .glitch::before,
 .showcase-name .glitch::after {
   white-space: normal;
+}
+
+/* Mobile / portrait: reserve two lines so a long name (in any of the
+   seven languages) cannot change the showcase shot's vertical position.
+   Desktop landscape is unchanged. */
+@media (max-width: 800px), (orientation: portrait) {
+  .showcase-name {
+    height: calc(2 * 0.95em);
+    min-height: calc(2 * 0.95em);
+    overflow: hidden;
+  }
+
+  .showcase-name .glitch {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    max-width: 100%;
+  }
 }
 
 .showcase-blurb {

@@ -239,9 +239,10 @@
     btn.innerHTML =
       '<span class="glitch-fx">' +
       '<span class="app-icon" style="--icon: url(' + iconUrl(app.id) + ')" aria-hidden="true"></span>' +
+      '<span class="app-tile-label">' +
       '<span class="app-tile-name">' + label + "</span>" +
       (app.comingSoon ? '<span class="app-tile-soon">' + soonLabel() + "</span>" : "") +
-      "</span>";
+      "</span></span>";
     btn.addEventListener("click", function () {
       if (app.comingSoon) return;
       openApp(app.id, true, true);

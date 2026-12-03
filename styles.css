@@ -420,17 +420,22 @@ a.site-title:focus-visible {
 .app-list {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 6px;
   container-type: inline-size;
 }
 
 .app-list li {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.25em;
   min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
   border: 1px solid var(--ink);
   padding: 0.4em 0.15em;
   font-size: clamp(9px, 1.7cqi, 12px);
@@ -441,9 +446,20 @@ a.site-title:focus-visible {
 
 .app-list .app-name {
   min-width: 0;
+  width: 100%;
+  height: calc(2 * 1.1em);
+  line-height: 1.1;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .app-soon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.4em;
   font-size: 0.72em;
   letter-spacing: 0.06em;
   line-height: 1.1;
