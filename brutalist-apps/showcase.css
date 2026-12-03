@@ -217,7 +217,6 @@ a.page-title:focus-visible {
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  text-transform: uppercase;
   letter-spacing: 0.06em;
   font-size: 12px;
   height: auto;
@@ -274,7 +273,6 @@ a.page-title:focus-visible {
   letter-spacing: 0.08em;
   line-height: 1.15;
   text-align: center;
-  text-transform: uppercase;
 }
 
 .app-tile:hover .app-tile-name,
@@ -905,6 +903,17 @@ body.lb-open {
   pointer-events: auto;
   touch-action: none;
   transform-origin: center center;
+}
+
+.shot-lightbox.is-zoomed .shot-lb-stage,
+.shot-lightbox.is-zoomed .shot-lb-img {
+  cursor: grab;
+}
+
+.shot-lightbox.is-panning,
+.shot-lightbox.is-panning .shot-lb-stage,
+.shot-lightbox.is-panning .shot-lb-img {
+  cursor: grabbing;
 }
 
 .shot-lb-img[hidden] {

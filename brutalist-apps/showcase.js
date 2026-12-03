@@ -431,6 +431,30 @@
     return { dist: Math.hypot(dx, dy) || 1, midX: (a.x + b.x) / 2, midY: (a.y + b.y) / 2 };
   }
 
+  function clampLbPan() {
+    if (!lbImg || lbImg.hidden || lbZoom.scale <= 1) {
+      lbZoom.x = 0;
+      lbZoom.y = 0;
+      return;
+    }
+    var w = lbImg.offsetWidth;
+    var h = lbImg.offsetHeight;
+    if (!w || !h) return;
+    var maxX = Math.max(0, (w * lbZoom.scale - window.innerWidth) / 2);
+    var maxY = Math.max(0, (h * lbZoom.scale - window.innerHeight) / 2);
+    lbZoom.x = Math.min(maxX, Math.max(-maxX, lbZoom.x));
+    lbZoom.y = Math.min(maxY, Math.max(-maxY, lbZoom.y));
+  }
+
+  function syncLbCursor() {
+    if (!lightbox) return;
+    if (lbZoom.scale > 1) lightbox.classList.add("is-zoomed");
+    else {
+      lightbox.classList.remove("is-zoomed");
+      lightbox.classList.remove("is-panning");
+    }
+  }
+
   function applyLbZoom() {
     if (!lbImg) return;
     if (lbZoom.scale <= 1) {
@@ -439,8 +463,10 @@
       lbZoom.y = 0;
       lbImg.style.transform = "";
     } else {
+      clampLbPan();
       lbImg.style.transform = "translate(" + lbZoom.x + "px, " + lbZoom.y + "px) scale(" + lbZoom.scale + ")";
     }
+    syncLbCursor();
   }
 
   function resetLbZoom() {
@@ -912,7 +938,9 @@
         startLbPinch();
         lbZoom.moved = true;
       } else if (lbZoom.scale > 1 && lbImg && !lbImg.hidden) {
+        e.preventDefault();
         lbZoom.pan = { x: e.clientX, y: e.clientY, ox: lbZoom.x, oy: lbZoom.y };
+        lightbox.classList.add("is-panning");
       }
       if (lightbox.setPointerCapture) {
         try { lightbox.setPointerCapture(e.pointerId); } catch (err) {}
@@ -974,6 +1002,7 @@
       }
       lbZoom.pinch = null;
       lbZoom.pan = null;
+      lightbox.classList.remove("is-panning");
       if (lightbox.releasePointerCapture) {
         try { lightbox.releasePointerCapture(e.pointerId); } catch (err) {}
       }
@@ -1002,6 +1031,7 @@
       }
       var onMedia = e.target.closest && e.target.closest(".shot-lb-img, .shot-lb-ph, .shot-lb-stage");
       if (onMedia) return;
+      if (lbZoom.scale > 1) return;
       closeLightbox();
     });
     lightbox.addEventListener("pointercancel", function (e) {
@@ -1010,6 +1040,7 @@
         lbState.ptrDown = false;
         lbZoom.pinch = null;
         lbZoom.pan = null;
+        lightbox.classList.remove("is-panning");
       }
     });
     lightbox.addEventListener("wheel", function (e) {
