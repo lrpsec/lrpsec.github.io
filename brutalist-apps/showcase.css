@@ -210,7 +210,7 @@ a.page-title:focus-visible {
   font: inherit;
   color: inherit;
   background: transparent;
-  border: 0;
+  border: 1px solid var(--ink);
   padding: 8px 4px;
   display: flex;
   flex-direction: column;
@@ -349,14 +349,16 @@ a.page-title:focus-visible {
 
 .panel-blurb {
   font-size: 16px;
-  margin: 0 0 10px;
+  margin: 0 auto 10px;
   max-width: 40em;
+  text-align: center;
 }
 
 .panel-summary {
   font-size: 16px;
-  margin: 0 0 16px;
+  margin: 0 auto 16px;
   max-width: 40em;
+  text-align: center;
 }
 
 .faq-item a {
@@ -579,6 +581,39 @@ a.page-title:focus-visible {
 .glitch-icon.glitch-load .slice-b,
 .glitch-icon.glitch-theme .slice-b {
   animation: glitch-in-slice-b var(--glitch-dur) steps(2, jump-end) both;
+}
+
+.glitch-icon.glitch-idle {
+  animation: glitch-idle-jitter 10s infinite steps(2, jump-end);
+}
+
+.glitch-icon.glitch-idle .slice-a {
+  animation: glitch-idle-slice-a 10s infinite steps(2, jump-end);
+}
+
+.glitch-icon.glitch-idle .slice-b {
+  animation: glitch-idle-slice-b 10s infinite steps(2, jump-end);
+}
+
+.glitch-icon.glitch-load.glitch-idle,
+.glitch-icon.glitch-theme.glitch-idle {
+  animation:
+    glitch-in-jitter var(--glitch-dur) steps(2, jump-end) both,
+    glitch-idle-jitter 10s var(--glitch-dur) infinite steps(2, jump-end);
+}
+
+.glitch-icon.glitch-load.glitch-idle .slice-a,
+.glitch-icon.glitch-theme.glitch-idle .slice-a {
+  animation:
+    glitch-in-slice-a var(--glitch-dur) steps(2, jump-end) both,
+    glitch-idle-slice-a 10s var(--glitch-dur) infinite steps(2, jump-end);
+}
+
+.glitch-icon.glitch-load.glitch-idle .slice-b,
+.glitch-icon.glitch-theme.glitch-idle .slice-b {
+  animation:
+    glitch-in-slice-b var(--glitch-dur) steps(2, jump-end) both,
+    glitch-idle-slice-b 10s var(--glitch-dur) infinite steps(2, jump-end);
 }
 
 .glitch-icon.glitch-soft {
