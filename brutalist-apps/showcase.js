@@ -627,6 +627,61 @@
     }
   }
 
+  var MOTION_MS = 300;
+  var MOTION_EASE = "cubic-bezier(0.25, 0, 0, 1)";
+  var panelAnimTimer = 0;
+
+  function motionOk() {
+    return !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function clearPanelAnimStyles() {
+    panel.style.height = "";
+    panel.style.overflow = "";
+    panel.style.transform = "";
+    panel.style.transition = "";
+  }
+
+  function cancelPanelAnim() {
+    if (panelAnimTimer) {
+      clearTimeout(panelAnimTimer);
+      panelAnimTimer = 0;
+    }
+  }
+
+  function measurePanelHeight() {
+    var prev = panel.style.height;
+    panel.style.height = "auto";
+    var h = panel.scrollHeight;
+    panel.style.height = prev;
+    return h;
+  }
+
+  function runPanelHeight(from, to, fromY, toY, done) {
+    cancelPanelAnim();
+    if (!motionOk()) {
+      clearPanelAnimStyles();
+      if (done) done();
+      return;
+    }
+    panel.style.overflow = "hidden";
+    panel.style.transition = "none";
+    panel.style.height = from + "px";
+    panel.style.transform = "translateY(" + fromY + "px)";
+    panel.getBoundingClientRect();
+    panel.style.transition = "height " + MOTION_MS + "ms " + MOTION_EASE + ", transform " + MOTION_MS + "ms " + MOTION_EASE;
+    panel.style.height = to + "px";
+    panel.style.transform = "translateY(" + toY + "px)";
+    panelAnimTimer = setTimeout(function () {
+      panelAnimTimer = 0;
+      if (done) done();
+    }, MOTION_MS);
+  }
+
+  function scrollPanelIntoView() {
+    panel.scrollIntoView({ block: "nearest", behavior: motionOk() ? "smooth" : "auto" });
+  }
+
   function openApp(id, pushHash) {
     var app = byId(id);
     if (!app || app.comingSoon) return;
@@ -634,29 +689,130 @@
     grid.querySelectorAll(".app-tile").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-app") === id ? "true" : "false");
     });
-    renderPanel(app);
-    panel.hidden = false;
-    panel.setAttribute("data-open", id);
     if (pushHash && location.hash !== "#" + id) {
       history.pushState(null, "", "#" + id);
     }
-    panel.scrollIntoView({ block: "nearest", behavior: "auto" });
+    var closing = panel.getAttribute("data-closing");
+    var already = !panel.hidden && !closing;
+    if (already && panel.getAttribute("data-open") === id) {
+      scrollPanelIntoView();
+      return;
+    }
+    var from = 0;
+    var fromY = -12;
+    if (!panel.hidden) {
+      from = panel.getBoundingClientRect().height;
+      fromY = already ? 0 : 0;
+    }
+    panel.removeAttribute("data-closing");
+    renderPanel(app);
+    panel.hidden = false;
+    panel.setAttribute("data-open", id);
+    var to = measurePanelHeight();
+    runPanelHeight(from, to, fromY, 0, function () {
+      clearPanelAnimStyles();
+    });
+    scrollPanelIntoView();
     var close = panel.querySelector(".panel-close");
     if (close) close.focus();
   }
 
   function closePanel() {
-    if (panel.hidden) return;
+    if (panel.hidden || panel.getAttribute("data-closing")) return;
     closeLightbox();
-    panel.hidden = true;
-    panel.removeAttribute("data-open");
-    grid.querySelectorAll(".app-tile").forEach(function (b) {
-      b.setAttribute("aria-pressed", "false");
-    });
+    panel.setAttribute("data-closing", "1");
     if (location.hash && location.hash.length > 1) {
       history.pushState(null, "", location.pathname + location.search);
     }
-    if (lastButton) lastButton.focus();
+    function finish() {
+      cancelPanelAnim();
+      clearPanelAnimStyles();
+      panel.hidden = true;
+      panel.removeAttribute("data-open");
+      panel.removeAttribute("data-closing");
+      grid.querySelectorAll(".app-tile").forEach(function (b) {
+        b.setAttribute("aria-pressed", "false");
+      });
+      if (lastButton) lastButton.focus();
+    }
+    var from = panel.getBoundingClientRect().height;
+    runPanelHeight(from, 0, 0, -12, finish);
+  }
+
+  function animateFaqBody(item, body, opening) {
+    if (item._faqTimer) {
+      clearTimeout(item._faqTimer);
+      item._faqTimer = 0;
+    }
+    var from = body.getBoundingClientRect().height;
+    if (opening) {
+      item.setAttribute("open", "");
+      body.style.overflow = "hidden";
+      body.style.height = "auto";
+      var to = body.scrollHeight;
+      body.style.transition = "none";
+      body.style.height = from + "px";
+      body.getBoundingClientRect();
+      body.style.transition = "height " + MOTION_MS + "ms " + MOTION_EASE;
+      body.style.height = to + "px";
+      item._faqTimer = setTimeout(function () {
+        item._faqTimer = 0;
+        item.removeAttribute("data-faq-anim");
+        body.style.height = "";
+        body.style.transition = "";
+        body.style.overflow = "";
+      }, MOTION_MS);
+    } else {
+      body.style.overflow = "hidden";
+      body.style.transition = "none";
+      body.style.height = from + "px";
+      body.getBoundingClientRect();
+      body.style.transition = "height " + MOTION_MS + "ms " + MOTION_EASE;
+      body.style.height = "0px";
+      item._faqTimer = setTimeout(function () {
+        item._faqTimer = 0;
+        item.removeAttribute("open");
+        item.removeAttribute("data-faq-anim");
+        body.style.height = "";
+        body.style.transition = "";
+        body.style.overflow = "";
+      }, MOTION_MS);
+    }
+  }
+
+  function initFaqMotion() {
+    var items = document.querySelectorAll(".faq-item");
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      var body = item.querySelector(".faq-body");
+      if (!body) {
+        body = document.createElement("div");
+        body.className = "faq-body";
+        var move = [];
+        var n;
+        for (n = item.firstChild; n; n = n.nextSibling) {
+          if (n.nodeType === 1 && n.tagName === "SUMMARY") continue;
+          move.push(n);
+        }
+        for (var j = 0; j < move.length; j++) body.appendChild(move[j]);
+        item.appendChild(body);
+      }
+      if (item.getAttribute("data-faq-ready")) continue;
+      item.setAttribute("data-faq-ready", "1");
+      var summary = item.querySelector("summary");
+      if (!summary) continue;
+      summary.addEventListener("click", function (e) {
+        if (!motionOk()) return;
+        e.preventDefault();
+        var el = this.parentNode;
+        var wrap = el.querySelector(".faq-body");
+        if (!wrap) return;
+        var opening = !el.hasAttribute("open") || el.getAttribute("data-faq-anim") === "close";
+        if (el.getAttribute("data-faq-anim") === "open") opening = false;
+        el.setAttribute("data-faq-anim", opening ? "open" : "close");
+        animateFaqBody(el, wrap, opening);
+      });
+    }
   }
 
   function applyHash() {
@@ -847,6 +1003,7 @@
     renderOutlinks();
     refreshTiles();
     renderFaq();
+    initFaqMotion();
     var open = panel.getAttribute("data-open");
     if (open && byId(open)) renderPanel(byId(open));
     refreshLightboxChrome();
@@ -854,6 +1011,7 @@
   });
 
   renderFaq();
+  initFaqMotion();
   preloadPanelShots().then(function () {
     var bootId = resolveId((location.hash || "").replace(/^#/, ""));
     if (bootId && byId(bootId)) openApp(bootId, false);

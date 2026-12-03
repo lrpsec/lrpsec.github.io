@@ -412,6 +412,14 @@ a.page-title:focus-visible {
   flex-shrink: 0;
 }
 
+.faq-body {
+  overflow: hidden;
+}
+
+.faq-item:not([open]) .faq-body {
+  height: 0;
+}
+
 .faq-item p {
   margin: 0;
   padding: 14px 16px 16px;
@@ -963,6 +971,12 @@ body.lb-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .app-panel,
+  .faq-body {
+    transition: none !important;
+    transform: none !important;
+  }
+
   .app-tile:hover > .glitch-fx,
   .app-tile:focus-visible > .glitch-fx,
   .panel-close:hover > .glitch-fx,
