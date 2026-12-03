@@ -84,8 +84,6 @@
     "game-launcher": "games",
     "music-player": "music"
   };
-  var ROTATE_SKIP = { games: true, home: true, keyboard: true };
-  var ROTATE = APPS.filter(function (app) { return !app.comingSoon && !ROTATE_SKIP[app.id]; });
   var grid = document.getElementById("apps-grid");
   var panel = document.getElementById("app-panel");
   if (!grid || !panel || !APPS.length) return;
@@ -100,20 +98,7 @@
     return ALIASES[id] || id;
   }
 
-  var GLITCH_MS = 500;
-  var ROTATE_MS = 5000;
-  var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-  var index = 0;
-  var timer = null;
   var lastButton = null;
-  var nameEl = document.getElementById("showcase-name-text");
-  var blurbEl = document.getElementById("showcase-blurb");
-  var iconWrap = document.getElementById("showcase-icon-wrap");
-  var shotEl = document.getElementById("showcase-shot");
-
-  function motionOk() {
-    return !(reduce && reduce.matches);
-  }
 
   function themeName() {
     return document.documentElement.getAttribute("data-theme") === "BLACK" ? "BLACK" : "WHITE";
@@ -150,88 +135,6 @@
     return -1;
   }
 
-  function liveIndexOf(id) {
-    for (var i = 0; i < ROTATE.length; i++) if (ROTATE[i].id === id) return i;
-    return -1;
-  }
-
-  function iconUrl(id) {
-    return "/brutalist-apps/icons/" + id + ".svg?v=6";
-  }
-
-  function replay(els, className) {
-    if (!motionOk()) return;
-    els.forEach(function (el) {
-      if (!el) return;
-      el.classList.remove("glitch-load", "glitch-soft", "glitch-theme");
-    });
-    void document.body.offsetWidth;
-    els.forEach(function (el) {
-      if (el) el.classList.add(className);
-    });
-    window.setTimeout(function () {
-      els.forEach(function (el) {
-        if (el) el.classList.remove(className);
-      });
-    }, GLITCH_MS);
-  }
-
-  function showApp(i, animate) {
-    if (!ROTATE.length) return;
-    index = (i + ROTATE.length) % ROTATE.length;
-    var app = ROTATE[index];
-    var label = appName(app);
-    if (nameEl) {
-      nameEl.textContent = label;
-      nameEl.setAttribute("data-text", label);
-    }
-    if (blurbEl) {
-      var blurb = appCopy(app, "blurb");
-      blurbEl.textContent = blurb;
-      blurbEl.setAttribute("data-text", blurb);
-    }
-    var icon = 'url("' + iconUrl(app.id) + '")';
-    if (iconWrap) iconWrap.style.setProperty("--icon", icon);
-    showShowcaseMockup(app, !!animate);
-    if (animate) replay([nameEl, blurbEl, iconWrap], "glitch-soft");
-  }
-
-  function restart() {
-    if (timer) window.clearInterval(timer);
-    timer = null;
-    if (!motionOk() || !showcaseReady || ROTATE.length < 2 || document.hidden) return;
-    timer = window.setInterval(function () {
-      var next = (index + 1) % ROTATE.length;
-      var tries = 0;
-      while (tries < ROTATE.length && !isDecoded(mockupPath(ROTATE[next].id))) {
-        loadDecoded(mockupPath(ROTATE[next].id));
-        next = (next + 1) % ROTATE.length;
-        tries++;
-      }
-      if (tries >= ROTATE.length) return;
-      showApp(next, true);
-    }, ROTATE_MS);
-  }
-
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) {
-      if (timer) window.clearInterval(timer);
-      timer = null;
-    } else {
-      restart();
-    }
-  });
-
-  if (reduce && reduce.addEventListener) {
-    reduce.addEventListener("change", function () {
-      if (motionOk()) restart();
-      else if (timer) {
-        window.clearInterval(timer);
-        timer = null;
-      }
-    });
-  }
-
   function updateThemeLabels() {
     var word = themeName();
     panel.querySelectorAll(".shot-ph-theme").forEach(function (el) {
@@ -244,7 +147,6 @@
     Promise.all(currentThemePanelUrls().map(function (url) {
       return loadDecoded(url).catch(function () { return null; });
     })).then(function () {
-      showApp(index, false);
       var open = panel.getAttribute("data-open");
       if (open && byId(open)) renderShots(byId(open));
       if (lightbox && !lightbox.hidden) showLightboxShot();
@@ -291,7 +193,7 @@
       "</span></span>";
     btn.addEventListener("click", function () {
       if (app.comingSoon) return;
-      openApp(app.id, true, true);
+      openApp(app.id, true);
     });
     grid.appendChild(btn);
   });
@@ -316,16 +218,7 @@
     return "assets/screens/" + appId + "-" + shot.file + ".png?v=2";
   }
 
-  var MOCKUP_V = "3";
   var decodedImgs = Object.create(null);
-  var decodeWait = Object.create(null);
-  var showcaseReady = false;
-
-  function mockupPath(appId, tone) {
-    if (!tone) tone = themeName() === "BLACK" ? "dark" : "light";
-    return "assets/mockups/" + appId + "-" + tone + ".png?v=" + MOCKUP_V;
-  }
-
   function loadDecoded(url) {
     if (decodedImgs[url]) return Promise.resolve(decodedImgs[url]);
     if (decodeWait[url]) return decodeWait[url];
@@ -348,24 +241,11 @@
     return decodeWait[url];
   }
 
-  function isDecoded(url) {
-    return !!decodedImgs[url];
-  }
-
   function isKnownMissingPanel(app, shot) {
     if (!app || !shot) return true;
     if (app.id === "calculator" && shot.row === "mobile") return true;
     if ((app.id === "home" || app.id === "keyboard") && shot.row === "mobile") return true;
     return false;
-  }
-
-  function allRotatorUrls() {
-    var urls = [];
-    for (var i = 0; i < ROTATE.length; i++) {
-      urls.push(mockupPath(ROTATE[i].id, "light"));
-      urls.push(mockupPath(ROTATE[i].id, "dark"));
-    }
-    return urls;
   }
 
   function currentThemePanelUrls() {
@@ -396,54 +276,8 @@
     });
   }
 
-  function showShowcaseMockup(app, animate) {
-    if (!shotEl || !app) return;
-    var src = mockupPath(app.id);
-    var current = shotEl.querySelector("img.shot-current") || shotEl.querySelector("img:not(.shot-leave)");
-    if (current && current.getAttribute("data-src") === src) return;
-    if (!isDecoded(src)) {
-      loadDecoded(src);
-      return;
-    }
-
-    if (!current || !animate || !motionOk()) {
-      shotEl.querySelectorAll("img").forEach(function (el) { el.parentNode.removeChild(el); });
-      var img = document.createElement("img");
-      img.className = "shot-current";
-      img.alt = "";
-      shotEl.appendChild(img);
-      attachDecoded(img, src).catch(function () {});
-      return;
-    }
-
-    var incoming = document.createElement("img");
-    incoming.className = "shot-enter is-ready";
-    incoming.alt = "";
-    incoming.src = src;
-    incoming.setAttribute("data-src", src);
-    incoming.onerror = function () {
-      incoming.classList.remove("is-ready");
-      if (incoming.parentNode) incoming.parentNode.removeChild(incoming);
-    };
-    current.classList.remove("shot-current");
-    current.classList.add("shot-leave");
-    shotEl.appendChild(incoming);
-    var done = false;
-    function finish() {
-      if (done) return;
-      done = true;
-      if (current.parentNode) current.parentNode.removeChild(current);
-      incoming.classList.remove("shot-enter");
-      incoming.classList.add("shot-current");
-    }
-    incoming.addEventListener("animationend", finish);
-    current.addEventListener("animationend", finish);
-    window.setTimeout(finish, 450);
-  }
-
-  function preloadShowcase() {
-    var urls = allRotatorUrls().concat(currentThemePanelUrls());
-    return Promise.all(urls.map(function (url) {
+  function preloadPanelShots() {
+    return Promise.all(currentThemePanelUrls().map(function (url) {
       return loadDecoded(url).catch(function () { return null; });
     }));
   }
@@ -660,12 +494,9 @@
     }
   }
 
-  function openApp(id, pushHash, animateShowcase) {
+  function openApp(id, pushHash) {
     var app = byId(id);
     if (!app || app.comingSoon) return;
-    var at = liveIndexOf(id);
-    if (at >= 0) showApp(at, !!animateShowcase);
-    if (animateShowcase) restart();
     lastButton = tile(id) || lastButton;
     grid.querySelectorAll(".app-tile").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-app") === id ? "true" : "false");
@@ -697,7 +528,7 @@
 
   function applyHash() {
     var id = resolveId((location.hash || "").replace(/^#/, ""));
-    if (id && byId(id)) openApp(id, false, false);
+    if (id && byId(id)) openApp(id, false);
     else if (!panel.hidden) closePanel();
   }
 
@@ -767,7 +598,6 @@
   window.addEventListener("hashchange", applyHash);
 
   document.documentElement.addEventListener("lrpsec-lang", function () {
-    showApp(index, false);
     renderOutlinks();
     refreshTiles();
     renderFaq();
@@ -778,11 +608,8 @@
   });
 
   renderFaq();
-  preloadShowcase().then(function () {
-    showcaseReady = true;
+  preloadPanelShots().then(function () {
     var bootId = resolveId((location.hash || "").replace(/^#/, ""));
-    if (bootId && byId(bootId)) openApp(bootId, false, false);
-    if (liveIndexOf(bootId) < 0) showApp(0, false);
-    restart();
+    if (bootId && byId(bootId)) openApp(bootId, false);
   });
 })();
