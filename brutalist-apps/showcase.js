@@ -148,9 +148,7 @@
 
   document.documentElement.addEventListener("lrpsec-theme", function () {
     updateThemeLabels();
-    Promise.all(currentThemePanelUrls().map(function (url) {
-      return loadDecoded(url).catch(function () { return null; });
-    })).then(function () {
+    preloadPanelShots().then(function () {
       var open = panel.getAttribute("data-open");
       if (open && byId(open)) renderShots(byId(open));
       if (lightbox && !lightbox.hidden) showLightboxShot();
@@ -206,8 +204,7 @@
     return grid.querySelector('[data-app="' + id + '"]');
   }
 
-  function shots(app) {
-    var dark = themeName() === "BLACK";
+  function shotsForTheme(app, dark) {
     var tone = dark ? "dark" : "light";
     var suf = dark ? "Dark" : "Light";
     var desktop = { file: "desktop-" + tone, row: "desktop", altKey: "shotAltDesktop" + suf, phKey: "phDesktop" + suf };
@@ -218,8 +215,12 @@
     return [desktop, mobile];
   }
 
+  function shots(app) {
+    return shotsForTheme(app, themeName() === "BLACK");
+  }
+
   function shotPath(appId, shot) {
-    return "assets/devices/" + appId + "-" + shot.file + ".png?v=1";
+    return "assets/devices/" + appId + "-" + shot.file + ".png?v=2";
   }
 
   var decodedImgs = Object.create(null);
@@ -270,15 +271,25 @@
     }
   }
 
-  function currentThemePanelUrls() {
+  function allPreloadUrls() {
     var urls = [];
+    var seen = Object.create(null);
+    function add(url) {
+      if (!url || seen[url]) return;
+      seen[url] = 1;
+      urls.push(url);
+    }
     for (var i = 0; i < APPS.length; i++) {
       var app = APPS[i];
+      add(iconUrl(app.id));
       if (app.comingSoon) continue;
-      var list = shots(app);
-      for (var j = 0; j < list.length; j++) {
-        if (isKnownMissingPanel(app, list[j])) continue;
-        urls.push(shotPath(app.id, list[j]));
+      var darks = [false, true];
+      for (var t = 0; t < darks.length; t++) {
+        var list = shotsForTheme(app, darks[t]);
+        for (var j = 0; j < list.length; j++) {
+          if (isKnownMissingPanel(app, list[j])) continue;
+          add(shotPath(app.id, list[j]));
+        }
       }
     }
     return urls;
@@ -299,7 +310,7 @@
   }
 
   function preloadPanelShots() {
-    return Promise.all(currentThemePanelUrls().map(function (url) {
+    return Promise.all(allPreloadUrls().map(function (url) {
       return loadDecoded(url).catch(function () { return null; });
     }));
   }
