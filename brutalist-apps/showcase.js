@@ -701,9 +701,8 @@
   }
 
   function scrollBackToAppsGrid() {
-    var start = document.getElementById("apps-title") || grid;
-    if (!start) return;
-    var top = start.getBoundingClientRect().top + window.scrollY;
+    if (!grid) return;
+    var top = grid.getBoundingClientRect().top + window.scrollY;
     scrollToFrame(top);
   }
 
