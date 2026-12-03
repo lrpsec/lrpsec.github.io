@@ -17,7 +17,7 @@
     },
     github: {
       href: "https://github.com/lrpsec/brutalist-apps",
-      enabled: false,
+      enabled: true,
       label: "GITHUB",
       handle: "SOURCE"
     }
