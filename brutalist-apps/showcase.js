@@ -220,7 +220,7 @@
   }
 
   function shotPath(appId, shot) {
-    return "assets/devices/" + appId + "-" + shot.file + ".png?v=2";
+    return "assets/devices/" + appId + "-" + shot.file + ".png?v=3";
   }
 
   var decodedImgs = Object.create(null);
@@ -248,7 +248,7 @@
   }
 
   function isKnownMissingPanel(app, shot) {
-    return true;
+    return !(app && app.id === "camera");
   }
 
   function alignPanelDevices() {
@@ -279,6 +279,12 @@
     for (var i = 0; i < APPS.length; i++) {
       var app = APPS[i];
       add(iconUrl(app.id));
+      if (app.id === "camera") {
+        var lights = shotsForTheme(app, false);
+        var darks = shotsForTheme(app, true);
+        var all = lights.concat(darks);
+        for (var j = 0; j < all.length; j++) add(shotPath(app.id, all[j]));
+      }
     }
     return urls;
   }
