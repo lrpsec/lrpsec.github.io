@@ -748,23 +748,33 @@ a.page-title:focus-visible {
   padding: 0;
   border: 0;
   border-radius: 0;
+  outline: none;
+  box-shadow: none;
   background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
   text-align: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .shot-frame {
   display: block;
   width: 100%;
-  border: 1px solid var(--ink);
+  border: 0;
   border-radius: 0;
-  background: var(--paper);
+  outline: none;
+  box-shadow: none;
+  background: transparent;
   color: var(--ink);
   overflow: hidden;
   box-sizing: border-box;
   position: relative;
+}
+
+.shot-frame.is-placeholder {
+  border: 1px solid var(--ink);
+  background: var(--paper);
 }
 
 .shot-frame-desktop {
@@ -779,6 +789,9 @@ a.page-title:focus-visible {
 .shot-frame.has-img {
   aspect-ratio: auto;
   border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
 }
 
 .shot-frame img {
@@ -787,10 +800,22 @@ a.page-title:focus-visible {
   height: auto;
   border: 0;
   border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
 }
 
-.shot-btn:hover .shot-frame,
-.shot-btn:focus-visible .shot-frame {
+.shot-btn:hover .shot-frame:has(img),
+.shot-btn:hover .shot-frame.has-img,
+.shot-btn:focus-visible .shot-frame:has(img),
+.shot-btn:focus-visible .shot-frame.has-img {
+  outline: none;
+  box-shadow: none;
+  border: 0;
+}
+
+.shot-btn:hover .shot-frame.is-placeholder,
+.shot-btn:focus-visible .shot-frame.is-placeholder {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
@@ -919,6 +944,8 @@ a.page-title:focus-visible {
   .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame:has(img),
   .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame.has-img {
     border: 0;
+    outline: none;
+    box-shadow: none;
     aspect-ratio: auto;
     overflow: visible;
     background: transparent;
@@ -951,7 +978,8 @@ a.page-title:focus-visible {
     object-position: bottom right;
   }
 
-  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame:not(:has(img)):not(.has-img) {
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame:not(:has(img)):not(.has-img),
+  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame.is-placeholder {
     height: 100%;
     width: auto;
     aspect-ratio: 390 / 674;

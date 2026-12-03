@@ -354,6 +354,7 @@
       ph.hidden = true;
       if (isKnownMissingPanel(app, shot)) {
         ph.hidden = false;
+        frame.classList.add("is-placeholder");
       } else {
         var url = shotPath(app.id, shot);
         loadDecoded(url).then(function () {
@@ -364,12 +365,15 @@
           return attachDecoded(img, url).then(function () {
             if (!btn.isConnected) return;
             frame.classList.add("has-img");
+            frame.classList.remove("is-placeholder");
             ph.hidden = true;
             alignPanelDevices();
           });
         }).catch(function () {
           if (!btn.isConnected) return;
           if (ph.parentNode !== frame) frame.appendChild(ph);
+          frame.classList.add("is-placeholder");
+          frame.classList.remove("has-img");
           ph.hidden = false;
         });
       }
