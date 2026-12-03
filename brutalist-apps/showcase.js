@@ -248,10 +248,7 @@
   }
 
   function isKnownMissingPanel(app, shot) {
-    if (!shot) return true;
-    if (shot.row === "mobile") return true;
-    if (app && app.id === "camera") return true;
-    return false;
+    return true;
   }
 
   function alignPanelDevices() {
@@ -282,15 +279,6 @@
     for (var i = 0; i < APPS.length; i++) {
       var app = APPS[i];
       add(iconUrl(app.id));
-      if (app.comingSoon) continue;
-      var darks = [false, true];
-      for (var t = 0; t < darks.length; t++) {
-        var list = shotsForTheme(app, darks[t]);
-        for (var j = 0; j < list.length; j++) {
-          if (isKnownMissingPanel(app, list[j])) continue;
-          add(shotPath(app.id, list[j]));
-        }
-      }
     }
     return urls;
   }
