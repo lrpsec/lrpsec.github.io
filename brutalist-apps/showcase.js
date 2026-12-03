@@ -220,7 +220,7 @@
   }
 
   function shotPath(appId, shot) {
-    return "assets/devices/" + appId + "-" + shot.file + ".png?v=3";
+    return "assets/devices/" + appId + "-" + shot.file + ".png?v=4";
   }
 
   var decodedImgs = Object.create(null);
@@ -279,11 +279,9 @@
     for (var i = 0; i < APPS.length; i++) {
       var app = APPS[i];
       add(iconUrl(app.id));
-      if (app.id === "camera") {
-        var lights = shotsForTheme(app, false);
-        var darks = shotsForTheme(app, true);
-        var all = lights.concat(darks);
-        for (var j = 0; j < all.length; j++) add(shotPath(app.id, all[j]));
+      var lists = shotsForTheme(app, false).concat(shotsForTheme(app, true));
+      for (var j = 0; j < lists.length; j++) {
+        if (!isKnownMissingPanel(app, lists[j])) add(shotPath(app.id, lists[j]));
       }
     }
     return urls;
