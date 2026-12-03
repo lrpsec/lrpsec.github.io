@@ -802,9 +802,28 @@ a.page-title:focus-visible {
   line-height: 1.2;
 }
 
+.shot-board.shot-board-single {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.shot-board.shot-board-single.shot-board-desktop .shot-row-desktop {
+  width: min(100%, calc(100% - 16px - 280px));
+}
+
+.shot-board.shot-board-single.shot-board-mobile .shot-row-mobile {
+  width: 100%;
+  max-width: 280px;
+  grid-template-columns: minmax(0, 280px);
+}
+
 @media (max-width: 800px) {
   .shot-board {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shot-board.shot-board-single.shot-board-desktop .shot-row-desktop {
+    width: 100%;
   }
 
   .shot-row-desktop,

@@ -285,14 +285,16 @@
     return grid.querySelector('[data-app="' + id + '"]');
   }
 
-  function shots() {
+  function shots(app) {
     var dark = themeName() === "BLACK";
     var tone = dark ? "dark" : "light";
     var suf = dark ? "Dark" : "Light";
-    return [
-      { file: "desktop-" + tone, row: "desktop", altKey: "shotAltDesktop" + suf, phKey: "phDesktop" + suf },
-      { file: "mobile-" + tone, row: "mobile", altKey: "shotAltMobile" + suf, phKey: "phMobile" + suf }
-    ];
+    var desktop = { file: "desktop-" + tone, row: "desktop", altKey: "shotAltDesktop" + suf, phKey: "phDesktop" + suf };
+    var mobile = { file: "mobile-" + tone, row: "mobile", altKey: "shotAltMobile" + suf, phKey: "phMobile" + suf };
+    var id = app && app.id;
+    if (id === "games") return [desktop];
+    if (id === "home" || id === "keyboard") return [mobile];
+    return [desktop, mobile];
   }
 
   function shotPath(appId, shot) {
@@ -306,13 +308,20 @@
     var tr = window.lrpsecT || function (key) { return key; };
     board.setAttribute("role", "group");
     board.setAttribute("aria-label", tr("shotsLabel"));
+    board.classList.remove("shot-board-single", "shot-board-desktop", "shot-board-mobile");
 
     var desktopRow = document.createElement("div");
     desktopRow.className = "shot-row shot-row-desktop";
     var mobileRow = document.createElement("div");
     mobileRow.className = "shot-row shot-row-mobile";
 
-    shots().forEach(function (shot, i) {
+    var list = shots(app);
+    if (list.length === 1) {
+      board.classList.add("shot-board-single");
+      board.classList.add(list[0].row === "desktop" ? "shot-board-desktop" : "shot-board-mobile");
+    }
+
+    list.forEach(function (shot, i) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "shot-btn shot-btn-" + shot.row;
@@ -355,8 +364,8 @@
       (shot.row === "desktop" ? desktopRow : mobileRow).appendChild(btn);
     });
 
-    board.appendChild(desktopRow);
-    board.appendChild(mobileRow);
+    if (desktopRow.childNodes.length) board.appendChild(desktopRow);
+    if (mobileRow.childNodes.length) board.appendChild(mobileRow);
   }
 
   function renderPanel(app) {
@@ -387,11 +396,14 @@
     if (lbClose) lbClose.setAttribute("aria-label", lbTr("close"));
     if (lbPrev) lbPrev.setAttribute("aria-label", lbTr("previous"));
     if (lbNext) lbNext.setAttribute("aria-label", lbTr("next"));
+    var many = !!(lbState.app && shots(lbState.app).length > 1);
+    if (lbPrev) lbPrev.hidden = !many;
+    if (lbNext) lbNext.hidden = !many;
   }
 
   function showLightboxShot() {
     if (!lightbox || !lbState.app) return;
-    var list = shots();
+    var list = shots(lbState.app);
     if (!list.length) return;
     lbState.index = (lbState.index + list.length) % list.length;
     var shot = list[lbState.index];
@@ -462,14 +474,14 @@
 
   function stepLightbox(dir) {
     if (!lightbox || lightbox.hidden) return;
-    var n = shots().length;
-    if (!n) return;
+    var n = shots(lbState.app).length;
+    if (n < 2) return;
     lbState.index = (lbState.index + dir + n) % n;
     showLightboxShot();
   }
 
   function lightboxFocusables() {
-    return [lbClose, lbPrev, lbNext].filter(function (el) { return el && !el.disabled; });
+    return [lbClose, lbPrev, lbNext].filter(function (el) { return el && !el.disabled && !el.hidden; });
   }
 
   function trapLightboxTab(e) {
