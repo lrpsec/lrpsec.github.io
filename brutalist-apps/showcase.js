@@ -74,11 +74,15 @@
   var ALIASES = {
     alarms: "clock",
     alarm: "clock",
-    explorer: "file-manager",
-    launcher: "game-launcher",
-    notes: "note",
-    player: "music-player",
-    reader: "book-reader"
+    explorer: "files",
+    launcher: "games",
+    note: "notes",
+    player: "music",
+    reader: "books",
+    "book-reader": "books",
+    "file-manager": "files",
+    "game-launcher": "games",
+    "music-player": "music"
   };
   var LIVE = APPS.filter(function (app) { return !app.comingSoon; });
   var grid = document.getElementById("apps-grid");

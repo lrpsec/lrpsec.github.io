@@ -307,7 +307,7 @@ a.site-title:focus-visible {
   line-height: 0.92;
   letter-spacing: -0.01em;
   display: inline-block;
-  text-transform: uppercase;
+  text-transform: none;
   max-width: 100%;
   color: inherit;
   background: transparent;
@@ -339,10 +339,12 @@ a.site-title:focus-visible {
   margin-top: 20px;
   font-size: 20px;
   font-size: clamp(13px, 4.2cqi, 20px);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
   padding-top: 14px;
   border-top: 1px solid var(--ink);
   max-width: 100%;
+  text-transform: none;
+  white-space: normal;
 }
 
 .photo {
@@ -602,7 +604,7 @@ footer {
   }
 
   .role {
-    letter-spacing: 0.08em;
+    letter-spacing: 0.02em;
     margin-top: 12px;
     padding-top: 10px;
   }
