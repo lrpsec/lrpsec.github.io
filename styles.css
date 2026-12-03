@@ -307,7 +307,7 @@ a.site-title:focus-visible {
   line-height: 0.92;
   letter-spacing: -0.01em;
   display: inline-block;
-  text-transform: none;
+  text-transform: uppercase;
   max-width: 100%;
   color: inherit;
   background: transparent;
