@@ -247,6 +247,9 @@
   }
 
   function isKnownMissingPanel(app, shot) {
+    if (!shot) return true;
+    if (shot.row === "mobile") return true;
+    if (app && app.id === "camera") return true;
     return false;
   }
 

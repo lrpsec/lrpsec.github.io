@@ -598,9 +598,13 @@ a.page-title:focus-visible {
 }
 
 .shot-row-mobile .shot-frame {
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
   margin-inline: auto 0;
+}
+
+.shot-row-mobile .shot-frame:has(img) {
+  width: fit-content;
 }
 
 .shot-row-mobile .shot-frame img {
@@ -729,6 +733,11 @@ a.page-title:focus-visible {
   width: 100%;
   max-width: 280px;
   grid-template-columns: minmax(0, 280px);
+  justify-self: center;
+}
+
+.shot-board.shot-board-single.shot-board-mobile .shot-frame {
+  margin-inline: auto;
 }
 
 
