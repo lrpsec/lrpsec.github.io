@@ -795,7 +795,9 @@ body.lb-open {
   border-radius: 0;
   -webkit-user-drag: none;
   user-select: none;
-  pointer-events: none;
+  pointer-events: auto;
+  touch-action: none;
+  transform-origin: center center;
 }
 
 .shot-lb-img[hidden] {
