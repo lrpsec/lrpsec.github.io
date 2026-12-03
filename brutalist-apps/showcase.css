@@ -216,8 +216,8 @@ a.page-title:focus-visible {
 .app-tile-label {
   position: relative;
   width: 100%;
-  height: calc(2 * 1.15em);
-  min-height: calc(2 * 1.15em);
+  height: calc(2 * 1.15em + 5px);
+  min-height: calc(2 * 1.15em + 5px);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -236,7 +236,8 @@ a.page-title:focus-visible {
   position: absolute;
   left: 0;
   right: 0;
-  top: 1.15em;
+  /* 1.15 of the tile font (13px desktop, 12px under 800px) plus a 5px gap. */
+  top: calc(1.15 * 13px + 5px);
   font-size: 9px;
   letter-spacing: 0.08em;
   line-height: 1.15;
@@ -487,6 +488,10 @@ a.page-title:focus-visible {
     font-size: 12px;
   }
 
+  .app-tile-soon {
+    top: calc(1.15 * 12px + 5px);
+  }
+
   .app-tile .app-icon {
     width: 32px;
     height: 32px;
@@ -522,7 +527,7 @@ a.page-title:focus-visible {
 }
 
 .showcase-icon-wrap {
-  --icon: url("../assets/apps/books.svg");
+  --icon: url("icons/books.svg?v=4");
   margin-bottom: 10px;
 }
 

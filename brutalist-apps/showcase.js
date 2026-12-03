@@ -133,7 +133,7 @@
   }
 
   function iconUrl(id) {
-    return "../assets/apps/" + id + ".svg";
+    return "icons/" + id + ".svg?v=4";
   }
 
   function replay(els, className) {
