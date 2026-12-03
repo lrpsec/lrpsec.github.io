@@ -135,6 +135,10 @@
     return -1;
   }
 
+  function iconUrl(id) {
+    return "/brutalist-apps/icons/" + id + ".svg?v=6";
+  }
+
   function updateThemeLabels() {
     var word = themeName();
     panel.querySelectorAll(".shot-ph-theme").forEach(function (el) {
