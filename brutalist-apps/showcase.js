@@ -279,105 +279,197 @@
     return grid.querySelector('[data-app="' + id + '"]');
   }
 
-  function mediaPaths(media) {
-    var video = null;
-    var gif = null;
-    if (!media) return { video: video, gif: gif };
-    if (typeof media === "string") {
-      var ext = media.split(".").pop().toLowerCase();
-      if (ext === "webm" || ext === "mp4") video = media;
-      else if (ext === "gif") gif = media;
-      return { video: video, gif: gif };
-    }
-    if (media.video) video = media.video;
-    if (media.gif) gif = media.gif;
-    return { video: video, gif: gif };
-  }
+  var SHOTS = [
+    { file: "desktop-light", row: "desktop", altKey: "shotAltDesktopLight", phKey: "phDesktopLight" },
+    { file: "desktop-dark", row: "desktop", altKey: "shotAltDesktopDark", phKey: "phDesktopDark" },
+    { file: "mobile-light", row: "mobile", altKey: "shotAltMobileLight", phKey: "phMobileLight" },
+    { file: "mobile-dark", row: "mobile", altKey: "shotAltMobileDark", phKey: "phMobileDark" }
+  ];
 
-  function renderMedia(app) {
-    var frame = panel.querySelector(".media-frame");
-    var slot = panel.querySelector(".media-slot");
-    var paths = mediaPaths(app.media);
-    slot.innerHTML = "";
-    if (!paths.video && !paths.gif) {
-      frame.hidden = true;
-      slot.classList.remove("has-media");
-      return;
-    }
-    frame.hidden = false;
-    slot.classList.add("has-media");
-    if (paths.video) {
-      var video = document.createElement("video");
-      video.muted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.setAttribute("muted", "");
-      video.setAttribute("loop", "");
-      video.setAttribute("playsinline", "");
-      video.setAttribute("autoplay", "");
-      video.autoplay = motionOk();
-      var source = document.createElement("source");
-      var vext = paths.video.split(".").pop().toLowerCase();
-      source.src = paths.video;
-      source.type = vext === "webm" ? "video/webm" : "video/mp4";
-      video.appendChild(source);
-      if (paths.gif) {
-        var fallback = document.createElement("img");
-        fallback.src = paths.gif;
-        fallback.alt = appName(app) + " showcase";
-        video.appendChild(fallback);
-      }
-      video.setAttribute("aria-label", appName(app) + " showcase");
-      slot.appendChild(video);
-      if (motionOk()) {
-        var play = video.play();
-        if (play && play.catch) play.catch(function () {
-          if (paths.gif) {
-            slot.innerHTML = "";
-            var img = document.createElement("img");
-            img.src = paths.gif;
-            img.alt = appName(app) + " showcase";
-            slot.appendChild(img);
-          }
-        });
-      }
-    } else if (paths.gif) {
-      var img = document.createElement("img");
-      img.src = paths.gif;
-      img.alt = appName(app) + " showcase";
-      slot.appendChild(img);
-    }
+  function shotPath(appId, shot) {
+    return "assets/screens/" + appId + "-" + shot.file + ".png";
   }
 
   function renderShots(app) {
-    var shots = panel.querySelector(".shot-grid");
-    shots.innerHTML = "";
-    for (var n = 1; n <= 3; n++) {
-      var fig = document.createElement("figure");
-      fig.className = "shot-ph";
-      var num = n < 10 ? "0" + n : String(n);
-      var tr = window.lrpsecT || function (key) { return key; };
-      fig.setAttribute("aria-label", tr("shotAria", { name: appName(app), n: num }));
-      fig.innerHTML =
-        '<span class="shot-ph-kicker">' + tr("placeholder") + "</span>" +
-        '<span class="shot-ph-label">' + tr("screenshot", { n: num }) + "</span>" +
-        '<span class="shot-ph-theme">' + tr(themeName() === "BLACK" ? "black" : "white") + "</span>";
-      shots.appendChild(fig);
-    }
+    var board = panel.querySelector(".shot-board");
+    if (!board) return;
+    board.innerHTML = "";
+    var tr = window.lrpsecT || function (key) { return key; };
+    board.setAttribute("role", "group");
+    board.setAttribute("aria-label", tr("shotsLabel"));
+
+    var desktopRow = document.createElement("div");
+    desktopRow.className = "shot-row shot-row-desktop";
+    var mobileRow = document.createElement("div");
+    mobileRow.className = "shot-row shot-row-mobile";
+
+    SHOTS.forEach(function (shot, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "shot-btn shot-btn-" + shot.row;
+      btn.setAttribute("data-shot-index", String(i));
+      var alt = tr(shot.altKey, { name: appName(app) });
+      btn.setAttribute("aria-label", alt);
+
+      var frame = document.createElement("span");
+      frame.className = "shot-frame shot-frame-" + shot.row;
+
+      var ph = document.createElement("span");
+      ph.className = "shot-ph";
+      ph.innerHTML =
+        '<span class="shot-ph-kicker">' + escapeHtml(tr("placeholder")) + "</span>" +
+        '<span class="shot-ph-label">' + escapeHtml(tr(shot.phKey)) + "</span>";
+      frame.appendChild(ph);
+      btn.appendChild(frame);
+
+      var probe = new Image();
+      probe.onload = function () {
+        if (!btn.isConnected) return;
+        var img = document.createElement("img");
+        img.src = probe.src;
+        img.alt = alt;
+        img.decoding = "async";
+        ph.hidden = true;
+        frame.appendChild(img);
+      };
+      probe.onerror = function () {
+        if (!btn.isConnected) return;
+        if (ph.parentNode !== frame) frame.appendChild(ph);
+        ph.hidden = false;
+      };
+      probe.src = shotPath(app.id, shot);
+
+      btn.addEventListener("click", function () {
+        openLightbox(app, i);
+      });
+
+      (shot.row === "desktop" ? desktopRow : mobileRow).appendChild(btn);
+    });
+
+    board.appendChild(desktopRow);
+    board.appendChild(mobileRow);
   }
 
   function renderPanel(app) {
     panel.querySelector(".panel-name").textContent = appName(app);
-    var tr = window.lrpsecT || function (key, vars) {
-      return (vars && vars.name) ? key + " " + vars.name : key;
-    };
     var blurbP = panel.querySelector(".panel-blurb");
     if (blurbP) blurbP.textContent = appCopy(app, "blurb");
     panel.querySelector(".panel-summary").textContent = appCopy(app, "desc");
     var feat = panel.querySelector(".panel-features");
     if (feat) { feat.innerHTML = ""; feat.hidden = true; }
     renderShots(app);
-    renderMedia(app);
+  }
+
+  var lightbox = document.getElementById("shot-lightbox");
+  var lbClose = lightbox ? lightbox.querySelector(".shot-lb-close") : null;
+  var lbPrev = lightbox ? lightbox.querySelector(".shot-lb-prev") : null;
+  var lbNext = lightbox ? lightbox.querySelector(".shot-lb-next") : null;
+  var lbImg = lightbox ? lightbox.querySelector(".shot-lb-img") : null;
+  var lbPh = lightbox ? lightbox.querySelector(".shot-lb-ph") : null;
+  var lbStatus = lightbox ? lightbox.querySelector(".shot-lb-status") : null;
+  var lbState = { app: null, index: 0, lastFocus: null, token: 0, ptrX: 0, ptrDown: false };
+
+  function lbTr(key, vars) {
+    return (window.lrpsecT || function (k) { return k; })(key, vars);
+  }
+
+  function refreshLightboxChrome() {
+    if (!lightbox) return;
+    if (lbClose) lbClose.setAttribute("aria-label", lbTr("close"));
+    if (lbPrev) lbPrev.setAttribute("aria-label", lbTr("previous"));
+    if (lbNext) lbNext.setAttribute("aria-label", lbTr("next"));
+  }
+
+  function showLightboxShot() {
+    if (!lightbox || !lbState.app) return;
+    var shot = SHOTS[lbState.index];
+    var app = lbState.app;
+    var alt = lbTr(shot.altKey, { name: appName(app) });
+    lightbox.setAttribute("aria-label", alt);
+    if (lbStatus) lbStatus.textContent = lbTr("shotOf", { n: String(lbState.index + 1), total: String(SHOTS.length) });
+    if (lbPh) {
+      lbPh.className = "shot-lb-ph shot-frame-" + shot.row;
+      lbPh.hidden = false;
+      var kicker = lbPh.querySelector(".shot-ph-kicker");
+      var label = lbPh.querySelector(".shot-ph-label");
+      if (kicker) kicker.textContent = lbTr("placeholder");
+      if (label) label.textContent = lbTr(shot.phKey);
+    }
+    if (lbImg) {
+      lbImg.hidden = true;
+      lbImg.removeAttribute("src");
+      lbImg.alt = alt;
+    }
+    var token = ++lbState.token;
+    var probe = new Image();
+    probe.onload = function () {
+      if (lbState.token !== token) return;
+      if (lbImg) {
+        lbImg.src = probe.src;
+        lbImg.alt = alt;
+        lbImg.hidden = false;
+      }
+      if (lbPh) lbPh.hidden = true;
+    };
+    probe.onerror = function () {
+      if (lbState.token !== token) return;
+      if (lbImg) {
+        lbImg.hidden = true;
+        lbImg.removeAttribute("src");
+        lbImg.alt = alt;
+      }
+      if (lbPh) lbPh.hidden = false;
+    };
+    probe.src = shotPath(app.id, shot);
+  }
+
+  function openLightbox(app, index) {
+    if (!lightbox) return;
+    lbState.app = app;
+    lbState.index = index;
+    lbState.lastFocus = document.activeElement;
+    refreshLightboxChrome();
+    showLightboxShot();
+    lightbox.hidden = false;
+    document.body.classList.add("lb-open");
+    if (lbClose) lbClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove("lb-open");
+    lbState.token++;
+    if (lbImg) {
+      lbImg.hidden = true;
+      lbImg.removeAttribute("src");
+    }
+    var back = lbState.lastFocus;
+    if (back && typeof back.focus === "function") back.focus();
+  }
+
+  function stepLightbox(dir) {
+    if (!lightbox || lightbox.hidden) return;
+    lbState.index = (lbState.index + dir + SHOTS.length) % SHOTS.length;
+    showLightboxShot();
+  }
+
+  function lightboxFocusables() {
+    return [lbClose, lbPrev, lbNext].filter(function (el) { return el && !el.disabled; });
+  }
+
+  function trapLightboxTab(e) {
+    var items = lightboxFocusables();
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 
   function openApp(id, pushHash, animateShowcase) {
@@ -403,6 +495,7 @@
 
   function closePanel() {
     if (panel.hidden) return;
+    closeLightbox();
     panel.hidden = true;
     panel.removeAttribute("data-open");
     grid.querySelectorAll(".app-tile").forEach(function (b) {
@@ -422,7 +515,61 @@
 
   panel.querySelector(".panel-close").addEventListener("click", closePanel);
 
+  if (lightbox) {
+    refreshLightboxChrome();
+    if (lbClose) lbClose.addEventListener("click", function (e) {
+      e.stopPropagation();
+      closeLightbox();
+    });
+    if (lbPrev) lbPrev.addEventListener("click", function (e) {
+      e.stopPropagation();
+      stepLightbox(-1);
+    });
+    if (lbNext) lbNext.addEventListener("click", function (e) {
+      e.stopPropagation();
+      stepLightbox(1);
+    });
+    lightbox.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      lbState.ptrDown = true;
+      lbState.ptrX = e.clientX;
+    });
+    lightbox.addEventListener("pointerup", function (e) {
+      if (!lbState.ptrDown) return;
+      lbState.ptrDown = false;
+      if (e.target.closest && e.target.closest(".shot-lb-close, .shot-lb-nav")) return;
+      var dx = e.clientX - lbState.ptrX;
+      if (Math.abs(dx) > 40) {
+        stepLightbox(dx < 0 ? 1 : -1);
+        return;
+      }
+      closeLightbox();
+    });
+    lightbox.addEventListener("pointercancel", function () {
+      lbState.ptrDown = false;
+    });
+  }
+
   document.addEventListener("keydown", function (e) {
+    if (lightbox && !lightbox.hidden) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeLightbox();
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepLightbox(-1);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepLightbox(1);
+        return;
+      }
+      if (e.key === "Tab") trapLightboxTab(e);
+      return;
+    }
     if (e.key === "Escape" && !panel.hidden) {
       e.preventDefault();
       closePanel();
@@ -438,6 +585,8 @@
     renderFaq();
     var open = panel.getAttribute("data-open");
     if (open && byId(open)) renderPanel(byId(open));
+    refreshLightboxChrome();
+    if (lightbox && !lightbox.hidden) showLightboxShot();
   });
 
   renderFaq();
