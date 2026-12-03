@@ -223,6 +223,7 @@
   }
 
   var decodedImgs = Object.create(null);
+  var decodeWait = Object.create(null);
   function loadDecoded(url) {
     if (decodedImgs[url]) return Promise.resolve(decodedImgs[url]);
     if (decodeWait[url]) return decodeWait[url];
