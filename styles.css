@@ -397,6 +397,7 @@ a.site-title:focus-visible {
 
 .project-head {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 16px;
@@ -406,6 +407,7 @@ a.site-title:focus-visible {
 
 .project-title {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
