@@ -53,7 +53,7 @@ a.page-title:focus-visible {
 .apps-section,
 .faq-section {
   padding: 28px 40px 32px;
-  border-bottom: 4px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
 }
 
 .suite-hero-top {
@@ -115,14 +115,14 @@ a.page-title:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  border: 4px solid var(--ink);
+  gap: 8px;
+  border: 1px solid var(--ink);
   text-decoration: none;
   text-align: center;
   letter-spacing: 0.1em;
-  padding: 8px 16px;
+  padding: 6px 12px;
   font: inherit;
-  font-size: 16px;
+  font-size: 14px;
   color: inherit;
   background: transparent;
   cursor: pointer;
@@ -132,7 +132,7 @@ a.page-title:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .hero-link:hover,
@@ -168,7 +168,7 @@ a.page-title:focus-visible {
 
 .apps-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -176,8 +176,8 @@ a.page-title:focus-visible {
   font: inherit;
   color: inherit;
   background: var(--paper);
-  border: 4px solid var(--ink);
-  padding: 16px 10px 14px;
+  border: 1px solid var(--ink);
+  padding: 12px 8px 11px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -211,6 +211,14 @@ a.page-title:focus-visible {
   line-height: 1.15;
 }
 
+.app-tile-soon {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+}
+
 .app-tile:hover,
 .app-tile:focus-visible,
 .app-tile[aria-pressed="true"] {
@@ -221,7 +229,7 @@ a.page-title:focus-visible {
 
 .app-panel {
   margin-top: 24px;
-  border: 4px solid var(--ink);
+  border: 1px solid var(--ink);
 }
 
 .app-panel[hidden] {
@@ -234,7 +242,7 @@ a.page-title:focus-visible {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 16px;
-  border-bottom: 4px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
   background: var(--ink);
   color: var(--paper);
 }
@@ -252,8 +260,8 @@ a.page-title:focus-visible {
   letter-spacing: 0.1em;
   color: inherit;
   background: transparent;
-  border: 4px solid var(--paper);
-  padding: 6px 14px;
+  border: 1px solid var(--paper);
+  padding: 4px 10px;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -307,7 +315,7 @@ a.page-title:focus-visible {
 }
 
 .media-frame {
-  border: 4px solid var(--ink);
+  border: 1px solid var(--ink);
   background: var(--paper);
   display: flex;
   align-items: center;
@@ -337,7 +345,7 @@ a.page-title:focus-visible {
 }
 
 .made-by {
-  border-top: 4px solid var(--ink);
+  border-top: 1px solid var(--ink);
   padding: 10px 40px;
   font-size: 14px;
   letter-spacing: 0.08em;
@@ -373,14 +381,14 @@ a.page-title:focus-visible {
 }
 
 .faq-item {
-  border: 4px solid var(--ink);
+  border: 1px solid var(--ink);
   margin-bottom: 12px;
 }
 
 .faq-item summary {
   list-style: none;
   cursor: pointer;
-  padding: 12px 16px;
+  padding: 10px 14px;
   font-size: 16px;
   letter-spacing: 0.06em;
   display: flex;
@@ -401,12 +409,12 @@ a.page-title:focus-visible {
 }
 
 .faq-item[open] summary {
-  border-bottom: 4px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
 }
 
 .faq-mark {
-  border: 3px solid currentColor;
-  padding: 2px 6px;
+  border: 1px solid currentColor;
+  padding: 1px 5px;
   font-size: 11px;
   letter-spacing: 0.1em;
   flex-shrink: 0;
@@ -445,6 +453,10 @@ a.page-title:focus-visible {
     padding: 10px 16px;
   }
 
+  .apps-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .app-tile {
     padding: 12px 8px 10px;
     font-size: 12px;
@@ -457,30 +469,36 @@ a.page-title:focus-visible {
 
   .hero-link {
     font-size: 13px;
-    padding: 8px 10px;
+    padding: 6px 10px;
   }
 }
 
 .main-showcase {
   padding: clamp(16px, 3vw, 36px) clamp(16px, 3vw, 40px) clamp(20px, 3vw, 40px);
-  border-bottom: 4px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
 }
 
 .showcase-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  gap: clamp(12px, 3vw, 48px);
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+  gap: clamp(16px, 2.5vw, 28px);
 }
 
 .showcase-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   min-width: 0;
+  width: 100%;
+  max-width: 40em;
   container-type: inline-size;
 }
 
 .showcase-icon-wrap {
-  --icon: url("../assets/apps/alarms.svg");
-  margin-bottom: 12px;
+  --icon: url("../assets/apps/clock.svg");
+  margin-bottom: 10px;
 }
 
 .showcase-app-icon {
@@ -504,7 +522,7 @@ a.page-title:focus-visible {
 }
 
 .showcase-blurb {
-  margin: 14px 0 0;
+  margin: 14px auto 0;
   font-size: clamp(13px, 4cqi, 18px);
   letter-spacing: 0.04em;
   max-width: 28em;
@@ -521,9 +539,26 @@ a.page-title:focus-visible {
 }
 
 .showcase-shot {
-  border: 4px solid var(--ink);
+  border: 1px solid var(--ink);
   background: var(--paper);
   aspect-ratio: 3 / 2;
+  width: min(100%, 960px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.showcase-shot img,
+.showcase-shot video {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
 }
 
 .glitch-icon {
@@ -620,7 +655,7 @@ a.page-title:focus-visible {
 
 .shot-ph {
   margin: 0;
-  border: 4px solid var(--ink);
+  border: 1px solid var(--ink);
   aspect-ratio: 1;
   display: flex;
   flex-direction: column;
@@ -663,7 +698,7 @@ a.page-title:focus-visible {
 }
 
 .privacy-block {
-  border-top: 4px solid var(--ink);
+  border-top: 1px solid var(--ink);
   margin-top: 22px;
   padding-top: 14px;
 }
@@ -685,7 +720,7 @@ a.page-title:focus-visible {
   align-items: center;
   gap: 8px;
   margin-top: 4px;
-  border: 4px solid var(--ink);
+  border: 1px solid var(--ink);
   padding: 8px 12px;
   text-decoration: none;
   letter-spacing: 0.08em;

@@ -71,9 +71,29 @@
   renderOutlinks();
 
   var APPS = window.BRUTALIST_APPS || [];
+  var ALIASES = {
+    alarms: "clock",
+    alarm: "clock",
+    explorer: "file-manager",
+    launcher: "game-launcher",
+    notes: "note",
+    player: "music-player",
+    reader: "book-reader"
+  };
+  var LIVE = APPS.filter(function (app) { return !app.comingSoon; });
   var grid = document.getElementById("apps-grid");
   var panel = document.getElementById("app-panel");
   if (!grid || !panel || !APPS.length) return;
+
+  function appName(app) {
+    if (window.lrpsecT && app.nameKey) return window.lrpsecT(app.nameKey);
+    return app.name;
+  }
+
+  function resolveId(id) {
+    id = (id || "").toLowerCase();
+    return ALIASES[id] || id;
+  }
 
   var GLITCH_MS = 500;
   var ROTATE_MS = 5000;
@@ -103,6 +123,11 @@
     return -1;
   }
 
+  function liveIndexOf(id) {
+    for (var i = 0; i < LIVE.length; i++) if (LIVE[i].id === id) return i;
+    return -1;
+  }
+
   function iconUrl(id) {
     return "../assets/apps/" + id + ".svg";
   }
@@ -125,11 +150,13 @@
   }
 
   function showApp(i, animate) {
-    index = (i + APPS.length) % APPS.length;
-    var app = APPS[index];
+    if (!LIVE.length) return;
+    index = (i + LIVE.length) % LIVE.length;
+    var app = LIVE[index];
+    var label = appName(app);
     if (nameEl) {
-      nameEl.textContent = app.name;
-      nameEl.setAttribute("data-text", app.name);
+      nameEl.textContent = label;
+      nameEl.setAttribute("data-text", label);
     }
     if (blurbEl) {
       var blurb = window.lrpsecT ? window.lrpsecT("blurb") : "Placeholder short description.";
@@ -144,7 +171,7 @@
   function restart() {
     if (timer) window.clearInterval(timer);
     timer = null;
-    if (!motionOk() || APPS.length < 2 || document.hidden) return;
+    if (!motionOk() || LIVE.length < 2 || document.hidden) return;
     timer = window.setInterval(function () {
       showApp(index + 1, true);
     }, ROTATE_MS);
@@ -178,19 +205,45 @@
 
   document.documentElement.addEventListener("lrpsec-theme", updateThemeLabels);
 
+  function soonLabel() {
+    return window.lrpsecT ? window.lrpsecT("comingSoon") : "COMING SOON";
+  }
+
+  function refreshTiles() {
+    grid.querySelectorAll(".app-tile").forEach(function (btn) {
+      var app = byId(btn.getAttribute("data-app"));
+      if (!app) return;
+      var label = appName(app);
+      var aria = app.comingSoon ? label + ", " + soonLabel() : label;
+      btn.setAttribute("aria-label", aria);
+      var nameNode = btn.querySelector(".app-tile-name");
+      if (nameNode) nameNode.textContent = label;
+      var soonNode = btn.querySelector(".app-tile-soon");
+      if (soonNode) soonNode.textContent = soonLabel();
+    });
+  }
+
   APPS.forEach(function (app) {
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "app-tile glitch-target";
     btn.setAttribute("aria-pressed", "false");
     btn.setAttribute("data-app", app.id);
-    btn.setAttribute("aria-label", app.name);
+    var label = appName(app);
+    if (app.comingSoon) {
+      btn.setAttribute("aria-disabled", "true");
+      btn.setAttribute("aria-label", label + ", " + soonLabel());
+    } else {
+      btn.setAttribute("aria-label", label);
+    }
     btn.innerHTML =
       '<span class="glitch-fx">' +
       '<span class="app-icon" style="--icon: url(' + iconUrl(app.id) + ')" aria-hidden="true"></span>' +
-      '<span class="app-tile-name">' + app.name + "</span>" +
+      '<span class="app-tile-name">' + label + "</span>" +
+      (app.comingSoon ? '<span class="app-tile-soon">' + soonLabel() + "</span>" : "") +
       "</span>";
     btn.addEventListener("click", function () {
+      if (app.comingSoon) return;
       openApp(app.id, true, true);
     });
     grid.appendChild(btn);
@@ -245,10 +298,10 @@
       if (paths.gif) {
         var fallback = document.createElement("img");
         fallback.src = paths.gif;
-        fallback.alt = app.name + " showcase";
+        fallback.alt = appName(app) + " showcase";
         video.appendChild(fallback);
       }
-      video.setAttribute("aria-label", app.name + " showcase");
+      video.setAttribute("aria-label", appName(app) + " showcase");
       slot.appendChild(video);
       if (motionOk()) {
         var play = video.play();
@@ -257,7 +310,7 @@
             slot.innerHTML = "";
             var img = document.createElement("img");
             img.src = paths.gif;
-            img.alt = app.name + " showcase";
+            img.alt = appName(app) + " showcase";
             slot.appendChild(img);
           }
         });
@@ -265,7 +318,7 @@
     } else if (paths.gif) {
       var img = document.createElement("img");
       img.src = paths.gif;
-      img.alt = app.name + " showcase";
+      img.alt = appName(app) + " showcase";
       slot.appendChild(img);
     }
   }
@@ -278,7 +331,7 @@
       fig.className = "shot-ph";
       var num = n < 10 ? "0" + n : String(n);
       var tr = window.lrpsecT || function (key) { return key; };
-      fig.setAttribute("aria-label", tr("shotAria", { name: app.name, n: num }));
+      fig.setAttribute("aria-label", tr("shotAria", { name: appName(app), n: num }));
       fig.innerHTML =
         '<span class="shot-ph-kicker">' + tr("placeholder") + "</span>" +
         '<span class="shot-ph-label">' + tr("screenshot", { n: num }) + "</span>" +
@@ -288,11 +341,11 @@
   }
 
   function renderPanel(app) {
-    panel.querySelector(".panel-name").textContent = app.name;
+    panel.querySelector(".panel-name").textContent = appName(app);
     var tr = window.lrpsecT || function (key, vars) {
       return (vars && vars.name) ? key + " " + vars.name : key;
     };
-    panel.querySelector(".panel-summary").textContent = tr("summary", { name: app.name });
+    panel.querySelector(".panel-summary").textContent = tr("summary", { name: appName(app) });
     var feat = panel.querySelector(".panel-features");
     feat.innerHTML = "";
     ["01", "02", "03"].forEach(function (n) {
@@ -306,8 +359,8 @@
 
   function openApp(id, pushHash, animateShowcase) {
     var app = byId(id);
-    if (!app) return;
-    var at = indexOf(id);
+    if (!app || app.comingSoon) return;
+    var at = liveIndexOf(id);
     if (at >= 0) showApp(at, !!animateShowcase);
     if (animateShowcase) restart();
     lastButton = tile(id) || lastButton;
@@ -339,7 +392,7 @@
   }
 
   function applyHash() {
-    var id = (location.hash || "").replace(/^#/, "").toLowerCase();
+    var id = resolveId((location.hash || "").replace(/^#/, ""));
     if (id && byId(id)) openApp(id, false, false);
     else if (!panel.hidden) closePanel();
   }
@@ -358,11 +411,12 @@
   document.documentElement.addEventListener("lrpsec-lang", function () {
     showApp(index, false);
     renderOutlinks();
+    refreshTiles();
     var open = panel.getAttribute("data-open");
     if (open && byId(open)) renderPanel(byId(open));
   });
 
-  var bootId = (location.hash || "").replace(/^#/, "").toLowerCase();
+  var bootId = resolveId((location.hash || "").replace(/^#/, ""));
   if (bootId && byId(bootId)) openApp(bootId, false, false);
   else showApp(0, false);
   restart();
