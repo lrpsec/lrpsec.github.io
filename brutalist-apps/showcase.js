@@ -133,7 +133,7 @@
   }
 
   function iconUrl(id) {
-    return "/brutalist-apps/icons/" + id + ".svg?v=4";
+    return "/brutalist-apps/icons/" + id + ".svg?v=5";
   }
 
   function replay(els, className) {
