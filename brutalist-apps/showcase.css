@@ -595,25 +595,38 @@ a.page-title:focus-visible {
   animation: glitch-idle-slice-b 10s infinite steps(2, jump-end);
 }
 
-.glitch-icon.glitch-load.glitch-idle,
-.glitch-icon.glitch-theme.glitch-idle {
+.glitch-icon.glitch-load.glitch-idle {
   animation:
     glitch-in-jitter var(--glitch-dur) steps(2, jump-end) both,
     glitch-idle-jitter 10s var(--glitch-dur) infinite steps(2, jump-end);
 }
 
-.glitch-icon.glitch-load.glitch-idle .slice-a,
-.glitch-icon.glitch-theme.glitch-idle .slice-a {
+.glitch-icon.glitch-load.glitch-idle .slice-a {
   animation:
     glitch-in-slice-a var(--glitch-dur) steps(2, jump-end) both,
     glitch-idle-slice-a 10s var(--glitch-dur) infinite steps(2, jump-end);
 }
 
-.glitch-icon.glitch-load.glitch-idle .slice-b,
-.glitch-icon.glitch-theme.glitch-idle .slice-b {
+.glitch-icon.glitch-load.glitch-idle .slice-b {
   animation:
     glitch-in-slice-b var(--glitch-dur) steps(2, jump-end) both,
     glitch-idle-slice-b 10s var(--glitch-dur) infinite steps(2, jump-end);
+}
+
+/* Theme change matches the title: play only the in-glitch, then idle resumes. */
+.glitch-icon.glitch-theme,
+.glitch-icon.glitch-theme.glitch-idle {
+  animation: glitch-in-jitter var(--glitch-dur) steps(2, jump-end) both;
+}
+
+.glitch-icon.glitch-theme .slice-a,
+.glitch-icon.glitch-theme.glitch-idle .slice-a {
+  animation: glitch-in-slice-a var(--glitch-dur) steps(2, jump-end) both;
+}
+
+.glitch-icon.glitch-theme .slice-b,
+.glitch-icon.glitch-theme.glitch-idle .slice-b {
+  animation: glitch-in-slice-b var(--glitch-dur) steps(2, jump-end) both;
 }
 
 .glitch-icon.glitch-soft {
