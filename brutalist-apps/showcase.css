@@ -306,10 +306,21 @@ a.page-title:focus-visible {
   padding: 20px 20px 24px;
 }
 
+.panel-blurb {
+  font-size: 16px;
+  margin: 0 0 10px;
+  max-width: 40em;
+}
+
 .panel-summary {
   font-size: 16px;
   margin: 0 0 16px;
   max-width: 40em;
+}
+
+.faq-item a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .panel-features {

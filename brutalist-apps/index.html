@@ -45,7 +45,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="apple-touch-icon.png" sizes="180x180" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="showcase.css?v=2">
   <script>
     (function () {
       var KEY = 'lrpsec-theme';
@@ -113,7 +113,7 @@
             <span class="glitch glitch-load" id="showcase-name-text" data-text="BOOKS">BOOKS</span>
           </p>
           <p class="showcase-blurb">
-            <span class="glitch glitch-load" id="showcase-blurb" data-i18n="blurb" data-text="Placeholder short description.">Placeholder short description.</span>
+            <span class="glitch glitch-load" id="showcase-blurb" data-text="An easy way to read your books.">An easy way to read your books.</span>
           </p>
         </div>
         <div class="showcase-shot" id="showcase-shot" aria-hidden="true"></div>
@@ -130,8 +130,9 @@
         </div>
         <div class="panel-body">
           <div class="panel-info">
+            <p class="panel-blurb"></p>
             <p class="panel-summary"></p>
-            <ul class="panel-features"></ul>
+            <ul class="panel-features" hidden></ul>
           </div>
           <div class="panel-media">
             <div class="media-frame" hidden>
@@ -146,24 +147,37 @@
     <section class="faq-section" aria-labelledby="faq-title">
       <h2 class="section-title" id="faq-title" data-i18n="faq">FAQ</h2>
       <details class="faq-item">
-        <summary class="glitch-target"><span class="glitch-fx" data-i18n="questionSoon">QUESTION COMING SOON.</span></summary>
-        <p data-i18n="answerSoon">Answer coming soon.</p>
+        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ1">What is Brutalist Apps?</span></summary>
+        <p data-i18n="faqA1">Brutalist Apps is a suite of simple, no-nonsense apps for desktop and mobile. Each one does one job, looks the same everywhere, and stays out of your way.</p>
       </details>
       <details class="faq-item">
-        <summary class="glitch-target"><span class="glitch-fx" data-i18n="questionSoon">QUESTION COMING SOON.</span></summary>
-        <p data-i18n="answerSoon">Answer coming soon.</p>
+        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ2">Are Brutalist Apps free to use?</span></summary>
+        <p data-i18n="faqA2">Yes. Every app is free to download and use, with no trials, no paywalls and no premium tier.</p>
       </details>
       <details class="faq-item">
-        <summary class="glitch-target"><span class="glitch-fx" data-i18n="questionSoon">QUESTION COMING SOON.</span></summary>
-        <p data-i18n="answerSoon">Answer coming soon.</p>
+        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ3">Do the apps include advertisements, trackers, or telemetry?</span></summary>
+        <p data-i18n="faqA3">No. There are no ads, no trackers and no telemetry of any kind. What you do in the apps stays on your device.</p>
       </details>
       <details class="faq-item">
-        <summary class="glitch-target"><span class="glitch-fx" data-i18n="questionSoon">QUESTION COMING SOON.</span></summary>
-        <p data-i18n="answerSoon">Answer coming soon.</p>
+        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ4">Do the apps work offline?</span></summary>
+        <p data-i18n="faqA4">Yes. Everything runs locally on your device, so you don't need an internet connection to use any of the apps.</p>
       </details>
       <details class="faq-item">
-        <summary class="glitch-target"><span class="glitch-fx" data-i18n="questionSoon">QUESTION COMING SOON.</span></summary>
-        <p data-i18n="answerSoon">Answer coming soon.</p>
+        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ5">Can I use individual apps without installing the entire suite?</span></summary>
+        <p data-i18n="faqA5">Yes. Every app is its own download, so you can install just the ones you need and skip the rest.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ6">Can I use the apps without creating an account?</span></summary>
+        <p data-i18n="faqA6">Yes. There are no accounts, no sign-ups and no logins. Install an app and start using it.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ7">How often are the apps updated?</span></summary>
+        <p data-i18n="faqA7">The apps will keep getting updates for as long as I'm around, within reasonable expectations.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ8">How can I support the development of Brutalist Apps?</span></summary>
+        <p data-i18n="faqA8a">This whole suite took an enormous amount of time to build, from the first designs to exhaustively testing every app by hand, one by one, on each platform. And it's released for free, for anyone to use.</p>
+        <p id="faq-a8b">If it's useful to you, you can help by suggesting features, sending bug reports, or donating through <a href="https://lrpsec.itch.io/brutalist-apps">itch.io</a> or PayPal. Every bit of support helps keep it going.</p>
       </details>
     </section>
   </main>
@@ -175,9 +189,9 @@
       BUSINESS@LRPSEC.COM
     </span></a>
   </footer>
-  <script src="../i18n.js"></script>
+  <script src="../i18n.js?v=2"></script>
   <script src="../theme.js"></script>
   <script src="apps.js"></script>
-  <script src="showcase.js"></script>
+  <script src="showcase.js?v=2"></script>
 </body>
 </html>

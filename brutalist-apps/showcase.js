@@ -117,6 +117,27 @@
     return document.documentElement.getAttribute("data-theme") === "BLACK" ? "BLACK" : "WHITE";
   }
 
+  function copyKey(app, prefix) {
+    if (app.nameKey && app.nameKey.indexOf("app") === 0) return prefix + app.nameKey.slice(3);
+    return prefix + app.id.charAt(0).toUpperCase() + app.id.slice(1);
+  }
+
+  function appCopy(app, prefix) {
+    var key = copyKey(app, prefix);
+    return window.lrpsecT ? window.lrpsecT(key) : key;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderFaq() {
+    var el = document.getElementById("faq-a8b");
+    if (!el || !window.lrpsecT) return;
+    var itch = '<a href="https://lrpsec.itch.io/brutalist-apps">itch.io</a>';
+    el.innerHTML = escapeHtml(window.lrpsecT("faqA8b")).replace("{itch}", itch);
+  }
+
   function byId(id) {
     for (var i = 0; i < APPS.length; i++) if (APPS[i].id === id) return APPS[i];
     return null;
@@ -163,7 +184,7 @@
       nameEl.setAttribute("data-text", label);
     }
     if (blurbEl) {
-      var blurb = window.lrpsecT ? window.lrpsecT("blurb") : "Placeholder short description.";
+      var blurb = appCopy(app, "blurb");
       blurbEl.textContent = blurb;
       blurbEl.setAttribute("data-text", blurb);
     }
@@ -350,14 +371,11 @@
     var tr = window.lrpsecT || function (key, vars) {
       return (vars && vars.name) ? key + " " + vars.name : key;
     };
-    panel.querySelector(".panel-summary").textContent = tr("summary", { name: appName(app) });
+    var blurbP = panel.querySelector(".panel-blurb");
+    if (blurbP) blurbP.textContent = appCopy(app, "blurb");
+    panel.querySelector(".panel-summary").textContent = appCopy(app, "desc");
     var feat = panel.querySelector(".panel-features");
-    feat.innerHTML = "";
-    ["01", "02", "03"].forEach(function (n) {
-      var li = document.createElement("li");
-      li.textContent = tr("feature", { n: n });
-      feat.appendChild(li);
-    });
+    if (feat) { feat.innerHTML = ""; feat.hidden = true; }
     renderShots(app);
     renderMedia(app);
   }
@@ -417,10 +435,12 @@
     showApp(index, false);
     renderOutlinks();
     refreshTiles();
+    renderFaq();
     var open = panel.getAttribute("data-open");
     if (open && byId(open)) renderPanel(byId(open));
   });
 
+  renderFaq();
   var bootId = resolveId((location.hash || "").replace(/^#/, ""));
   if (bootId && byId(bootId)) openApp(bootId, false, false);
   else showApp(0, false);
