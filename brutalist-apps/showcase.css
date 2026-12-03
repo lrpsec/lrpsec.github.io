@@ -561,6 +561,33 @@ a.page-title:focus-visible {
   margin: 0 auto;
 }
 
+/* Desktop / landscape: title + app icon on the left, showcase on the right.
+   Mobile / portrait keeps the stacked, centered layout above. */
+@media (min-width: 801px) and (orientation: landscape) {
+  .showcase-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: clamp(12px, 3vw, 48px);
+    align-items: center;
+    text-align: left;
+  }
+
+  .showcase-copy {
+    align-items: flex-start;
+    max-width: none;
+    text-align: left;
+  }
+
+  .showcase-blurb {
+    margin: 14px 0 0;
+  }
+
+  .showcase-shot {
+    width: 100%;
+    margin: 0;
+  }
+}
+
 .glitch-icon {
   position: relative;
   display: inline-block;
