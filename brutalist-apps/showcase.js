@@ -192,7 +192,7 @@
     }
     var icon = 'url("' + iconUrl(app.id) + '")';
     if (iconWrap) iconWrap.style.setProperty("--icon", icon);
-    showShowcaseMockup(app);
+    showShowcaseMockup(app, !!animate);
     if (animate) replay([nameEl, blurbEl, iconWrap], "glitch-soft");
   }
 
@@ -306,23 +306,51 @@
 
   function mockupPath(appId) {
     var tone = themeName() === "BLACK" ? "dark" : "light";
-    return "assets/mockups/" + appId + "-" + tone + ".png?v=1";
+    return "assets/mockups/" + appId + "-" + tone + ".png?v=2";
   }
 
-  function showShowcaseMockup(app) {
+  function showShowcaseMockup(app, animate) {
     if (!shotEl || !app) return;
     var src = mockupPath(app.id);
-    var img = shotEl.querySelector("img");
-    if (!img) {
-      img = document.createElement("img");
-      img.alt = "";
-      img.decoding = "async";
-      shotEl.appendChild(img);
+    var current = shotEl.querySelector("img.shot-current") || shotEl.querySelector("img:not(.shot-leave)");
+    if (current && current.getAttribute("data-src") === src) return;
+
+    function prep(el) {
+      el.alt = "";
+      el.decoding = "async";
+      el.setAttribute("data-src", src);
+      el.onerror = function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      };
+      el.src = src;
     }
-    img.onerror = function () {
-      if (img.parentNode) img.parentNode.removeChild(img);
-    };
-    img.src = src;
+
+    if (!current || !animate || !motionOk()) {
+      shotEl.querySelectorAll("img").forEach(function (el) { el.parentNode.removeChild(el); });
+      var img = document.createElement("img");
+      img.className = "shot-current";
+      prep(img);
+      shotEl.appendChild(img);
+      return;
+    }
+
+    var incoming = document.createElement("img");
+    incoming.className = "shot-enter";
+    prep(incoming);
+    current.classList.remove("shot-current");
+    current.classList.add("shot-leave");
+    shotEl.appendChild(incoming);
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      if (current.parentNode) current.parentNode.removeChild(current);
+      incoming.classList.remove("shot-enter");
+      incoming.classList.add("shot-current");
+    }
+    incoming.addEventListener("animationend", finish);
+    current.addEventListener("animationend", finish);
+    window.setTimeout(finish, 400);
   }
 
   function renderShots(app) {
@@ -385,7 +413,14 @@
         openLightbox(app, i);
       });
 
-      (shot.row === "desktop" ? desktopRow : mobileRow).appendChild(btn);
+      var item = document.createElement("div");
+      item.className = "shot-item";
+      item.appendChild(btn);
+      var lab = document.createElement("span");
+      lab.className = "shot-device-label";
+      lab.textContent = tr(shot.row === "desktop" ? "labelDesktop" : "labelMobile");
+      item.appendChild(lab);
+      (shot.row === "desktop" ? desktopRow : mobileRow).appendChild(item);
     });
 
     if (desktopRow.childNodes.length) board.appendChild(desktopRow);
