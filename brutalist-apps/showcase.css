@@ -740,18 +740,6 @@ a.page-title:focus-visible {
   width: 100%;
 }
 
-.shot-device-label {
-  display: block;
-  margin: 0;
-  padding: 0;
-  font: inherit;
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  line-height: 1.2;
-  color: inherit;
-  text-align: center;
-}
-
 .shot-btn {
   appearance: none;
   -webkit-appearance: none;

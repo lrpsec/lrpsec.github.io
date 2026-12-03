@@ -375,10 +375,6 @@
       var item = document.createElement("div");
       item.className = "shot-item";
       item.appendChild(btn);
-      var lab = document.createElement("span");
-      lab.className = "shot-device-label";
-      lab.textContent = tr(shot.row === "desktop" ? "labelDesktop" : "labelMobile");
-      item.appendChild(lab);
       (shot.row === "desktop" ? desktopRow : mobileRow).appendChild(item);
     });
 
