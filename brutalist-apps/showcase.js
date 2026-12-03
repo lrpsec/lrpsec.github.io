@@ -229,7 +229,12 @@
     });
   }
 
-  document.documentElement.addEventListener("lrpsec-theme", updateThemeLabels);
+  document.documentElement.addEventListener("lrpsec-theme", function () {
+    updateThemeLabels();
+    var open = panel.getAttribute("data-open");
+    if (open && byId(open)) renderShots(byId(open));
+    if (lightbox && !lightbox.hidden) showLightboxShot();
+  });
 
   function soonLabel() {
     return window.lrpsecT ? window.lrpsecT("comingSoon") : "COMING SOON";
@@ -280,12 +285,15 @@
     return grid.querySelector('[data-app="' + id + '"]');
   }
 
-  var SHOTS = [
-    { file: "desktop-light", row: "desktop", altKey: "shotAltDesktopLight", phKey: "phDesktopLight" },
-    { file: "desktop-dark", row: "desktop", altKey: "shotAltDesktopDark", phKey: "phDesktopDark" },
-    { file: "mobile-light", row: "mobile", altKey: "shotAltMobileLight", phKey: "phMobileLight" },
-    { file: "mobile-dark", row: "mobile", altKey: "shotAltMobileDark", phKey: "phMobileDark" }
-  ];
+  function shots() {
+    var dark = themeName() === "BLACK";
+    var tone = dark ? "dark" : "light";
+    var suf = dark ? "Dark" : "Light";
+    return [
+      { file: "desktop-" + tone, row: "desktop", altKey: "shotAltDesktop" + suf, phKey: "phDesktop" + suf },
+      { file: "mobile-" + tone, row: "mobile", altKey: "shotAltMobile" + suf, phKey: "phMobile" + suf }
+    ];
+  }
 
   function shotPath(appId, shot) {
     return "assets/screens/" + appId + "-" + shot.file + ".png";
@@ -304,7 +312,7 @@
     var mobileRow = document.createElement("div");
     mobileRow.className = "shot-row shot-row-mobile";
 
-    SHOTS.forEach(function (shot, i) {
+    shots().forEach(function (shot, i) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "shot-btn shot-btn-" + shot.row;
@@ -383,11 +391,14 @@
 
   function showLightboxShot() {
     if (!lightbox || !lbState.app) return;
-    var shot = SHOTS[lbState.index];
+    var list = shots();
+    if (!list.length) return;
+    lbState.index = (lbState.index + list.length) % list.length;
+    var shot = list[lbState.index];
     var app = lbState.app;
     var alt = lbTr(shot.altKey, { name: appName(app) });
     lightbox.setAttribute("aria-label", alt);
-    if (lbStatus) lbStatus.textContent = lbTr("shotOf", { n: String(lbState.index + 1), total: String(SHOTS.length) });
+    if (lbStatus) lbStatus.textContent = lbTr("shotOf", { n: String(lbState.index + 1), total: String(list.length) });
     if (lbPh) {
       lbPh.className = "shot-lb-ph shot-frame-" + shot.row;
       lbPh.hidden = false;
@@ -451,7 +462,9 @@
 
   function stepLightbox(dir) {
     if (!lightbox || lightbox.hidden) return;
-    lbState.index = (lbState.index + dir + SHOTS.length) % SHOTS.length;
+    var n = shots().length;
+    if (!n) return;
+    lbState.index = (lbState.index + dir + n) % n;
     showLightboxShot();
   }
 
