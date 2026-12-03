@@ -109,6 +109,7 @@
   var nameEl = document.getElementById("showcase-name-text");
   var blurbEl = document.getElementById("showcase-blurb");
   var iconWrap = document.getElementById("showcase-icon-wrap");
+  var shotEl = document.getElementById("showcase-shot");
 
   function motionOk() {
     return !(reduce && reduce.matches);
@@ -191,6 +192,7 @@
     }
     var icon = 'url("' + iconUrl(app.id) + '")';
     if (iconWrap) iconWrap.style.setProperty("--icon", icon);
+    showShowcaseMockup(app);
     if (animate) replay([nameEl, blurbEl, iconWrap], "glitch-soft");
   }
 
@@ -231,6 +233,7 @@
 
   document.documentElement.addEventListener("lrpsec-theme", function () {
     updateThemeLabels();
+    showApp(index, false);
     var open = panel.getAttribute("data-open");
     if (open && byId(open)) renderShots(byId(open));
     if (lightbox && !lightbox.hidden) showLightboxShot();
@@ -298,7 +301,28 @@
   }
 
   function shotPath(appId, shot) {
-    return "assets/screens/" + appId + "-" + shot.file + ".png";
+    return "assets/screens/" + appId + "-" + shot.file + ".png?v=1";
+  }
+
+  function mockupPath(appId) {
+    var tone = themeName() === "BLACK" ? "dark" : "light";
+    return "assets/mockups/" + appId + "-" + tone + ".png?v=1";
+  }
+
+  function showShowcaseMockup(app) {
+    if (!shotEl || !app) return;
+    var src = mockupPath(app.id);
+    var img = shotEl.querySelector("img");
+    if (!img) {
+      img = document.createElement("img");
+      img.alt = "";
+      img.decoding = "async";
+      shotEl.appendChild(img);
+    }
+    img.onerror = function () {
+      if (img.parentNode) img.parentNode.removeChild(img);
+    };
+    img.src = src;
   }
 
   function renderShots(app) {
