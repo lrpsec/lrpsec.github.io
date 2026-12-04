@@ -154,9 +154,6 @@ main {
   padding: 4px 8px;
   margin-left: -8px;
   text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
 }
 
 .masthead-icon {
@@ -173,20 +170,6 @@ main {
   background: currentColor;
   -webkit-mask: url("/assets/brutalist-apps.svg") center / contain no-repeat;
   mask: url("/assets/brutalist-apps.svg") center / contain no-repeat;
-}
-
-[data-theme="BLACK"] .masthead-icon-lrpsec {
-  filter: invert(1);
-}
-
-.site-title:hover .masthead-icon-lrpsec,
-.site-title:focus-visible .masthead-icon-lrpsec {
-  filter: invert(1);
-}
-
-[data-theme="BLACK"] .site-title:hover .masthead-icon-lrpsec,
-[data-theme="BLACK"] .site-title:focus-visible .masthead-icon-lrpsec {
-  filter: none;
 }
 
 a.site-title {
