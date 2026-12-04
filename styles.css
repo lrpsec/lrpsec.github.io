@@ -538,13 +538,17 @@ footer .link-icon {
 .link-list {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  align-items: center;
+  gap: 36px;
 }
 
 .link-list a {
-  gap: 14px;
-  padding: 9px 16px;
-  font-size: 19px;
+  width: fit-content;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  padding: 8px 15px;
+  font-size: 18px;
 }
 
 footer {
@@ -682,10 +686,12 @@ footer {
   .link-list {
     flex: none;
     justify-content: flex-start;
+    align-items: stretch;
     gap: 8px;
   }
 
   .link-list a {
+    width: auto;
     gap: 10px;
     padding: 6px 8px;
     font-size: 12px;
