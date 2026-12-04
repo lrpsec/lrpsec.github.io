@@ -699,10 +699,11 @@ a.page-title:focus-visible {
 }
 
 .shot-board {
-  --shot-gap: 12px;
+  --shot-gap: 24px;
   display: grid;
-  grid-template-columns: minmax(0, 1378fr) minmax(0, 647fr);
+  grid-template-columns: minmax(0, 17914000fr) minmax(0, 3546207fr);
   align-items: flex-end;
+  justify-content: center;
   gap: var(--shot-gap);
   width: 100%;
 }
@@ -895,7 +896,7 @@ a.page-title:focus-visible {
 }
 
 .shot-board.shot-board-single.shot-board-desktop .shot-row-desktop {
-  width: min(100%, calc((100% - var(--shot-gap)) * 1378 / 2025));
+  width: min(100%, calc((100% - var(--shot-gap)) * 17914000 / 21460207));
 }
 
 .shot-board.shot-board-single.shot-board-mobile .shot-row-mobile {
