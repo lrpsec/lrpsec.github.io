@@ -290,6 +290,7 @@ a.site-title:focus-visible {
 .identity {
   min-width: 0;
   container-type: inline-size;
+  text-align: center;
 }
 
 .fullname {
@@ -318,14 +319,23 @@ a.site-title:focus-visible {
   }
 }
 
-.role {
-  margin-top: 20px;
+.roles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(12px, 1.8vw, 20px);
+  gap: 0.2em;
+  max-width: 100%;
+  text-align: center;
+}
+
+.roles span {
+  display: block;
+  max-width: 100%;
   font-size: 20px;
   font-size: clamp(13px, 4.2cqi, 20px);
   letter-spacing: 0.02em;
-  max-width: 100%;
   text-transform: none;
-  white-space: normal;
 }
 
 .photo {
@@ -334,7 +344,8 @@ a.site-title:focus-visible {
   background: #FFFFFF;
   width: 100%;
   max-width: none;
-  justify-self: stretch;
+  justify-self: center;
+  align-self: center;
   aspect-ratio: 1 / 1;
   overflow: hidden;
 }
@@ -652,12 +663,15 @@ footer {
 
   .hero {
     padding: 14px 16px;
-    gap: 10px;
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) clamp(140px, 42vw, 360px);
+    align-items: center;
   }
 
-  .role {
-    letter-spacing: 0.02em;
-    margin-top: 12px;
+  .photo {
+    justify-self: center;
+    align-self: center;
+    width: 100%;
   }
 
   .project-title {
@@ -707,47 +721,6 @@ footer {
 }
 
 @media (max-width: 800px) and (orientation: portrait) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) clamp(72px, 30vw, 360px);
-    grid-template-rows: auto auto;
-    column-gap: 10px;
-    row-gap: 0;
-    align-items: center;
-  }
-
-  .identity {
-    display: contents;
-  }
-
-  .identity-main {
-    grid-column: 1;
-    grid-row: 1;
-    min-width: 0;
-    container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-self: stretch;
-  }
-
-  .photo {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .role {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    font-size: clamp(12.5px, 3.46vw, 16px);
-    letter-spacing: 0;
-  }
-
-  @media (min-width: 360px) {
-    .role {
-      white-space: nowrap;
-    }
-  }
-
   .panels {
     grid-template-columns: 1fr;
     align-content: start;
