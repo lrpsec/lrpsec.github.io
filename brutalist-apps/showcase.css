@@ -1175,6 +1175,10 @@ body.lb-open {
   }
 }
 
+body[data-i18n-page="privacy"] .page-title {
+  text-transform: none;
+}
+
 .privacy {
   padding: clamp(20px, 4vw, 40px);
   max-width: 46rem;
@@ -1185,7 +1189,7 @@ body.lb-open {
   line-height: 0.95;
   letter-spacing: -0.01em;
   margin: 0 0 12px;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .privacy-lead {
