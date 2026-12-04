@@ -538,6 +538,8 @@ footer .link-icon {
 .link-list {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
+  justify-content: center;
   align-items: stretch;
   gap: 36px;
   width: max-content;
@@ -547,15 +549,15 @@ footer .link-icon {
 
 .link-list a {
   width: 100%;
-  padding: 8px 15px;
-  font-size: 18px;
+  padding: 7px 13px;
+  font-size: 16px;
 }
 
 .link-list a > .glitch-fx {
   display: grid;
   grid-template-columns: 1.15em minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: 12px;
+  column-gap: 10px;
   width: 100%;
 }
 
@@ -577,6 +579,7 @@ footer .link-icon {
   justify-self: end;
   text-align: right;
   white-space: nowrap;
+  font-size: 12px;
 }
 
 footer {
@@ -746,6 +749,10 @@ footer {
     justify-self: auto;
     text-align: inherit;
     white-space: normal;
+  }
+
+  .link-list .link-handle {
+    font-size: 0.8em;
   }
 
   .projects {
