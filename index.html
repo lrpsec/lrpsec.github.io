@@ -40,7 +40,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="preload" as="image" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/me.webp" type="image/webp">
   <link rel="preload" as="image" href="assets/me.jpg" type="image/jpeg">
   <link rel="preload" as="image" href="assets/apps/books.svg?v=7" type="image/svg+xml">
@@ -76,7 +77,7 @@
 <body data-i18n-page="portfolio">
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
   <header class="masthead">
-    <span class="site-title">LRPSEC</span>
+    <span class="site-title"><img class="masthead-icon masthead-icon-lrpsec" src="favicon.svg" width="64" height="64" alt="">LRPSEC</span>
     <div class="masthead-tools">
       <div class="lang">
         <button type="button" class="lang-btn glitch-target" id="lang-toggle" aria-expanded="false" aria-controls="lang-menu" data-i18n-aria="language" aria-label="Language">
@@ -118,22 +119,22 @@
           <p data-i18n="suiteTagline">A suite of minimal apps for desktop and mobile.</p>
           <p data-i18n="suiteLicense">Free and open source under the MIT license. No ads and no tracking.</p>
           <ul class="app-list">
-            <li data-i18n-aria="appBooks" aria-label="Books" data-i18n-title="appBooks" title="Books"><span class="app-icon" style="--icon: url(assets/apps/books.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appBooks">Books</span></li>
-            <li data-i18n-aria="appCalculator" aria-label="Calculator" data-i18n-title="appCalculator" title="Calculator"><span class="app-icon" style="--icon: url(assets/apps/calculator.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appCalculator">Calculator</span></li>
-            <li data-i18n-aria="appCalendar" aria-label="Calendar" data-i18n-title="appCalendar" title="Calendar"><span class="app-icon" style="--icon: url(assets/apps/calendar.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appCalendar">Calendar</span></li>
-            <li data-i18n-aria="appCamera" aria-label="Camera" data-i18n-title="appCamera" title="Camera"><span class="app-icon" style="--icon: url(assets/apps/camera.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appCamera">Camera</span></li>
-            <li data-i18n-aria="appClock" aria-label="Clock" data-i18n-title="appClock" title="Clock"><span class="app-icon" style="--icon: url(assets/apps/clock.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appClock">Clock</span></li>
-            <li data-i18n-aria="appFiles" aria-label="Files" data-i18n-title="appFiles" title="Files"><span class="app-icon" style="--icon: url(assets/apps/files.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appFiles">Files</span></li>
-            <li data-i18n-aria="appGallery" aria-label="Gallery" data-i18n-title="appGallery" title="Gallery"><span class="app-icon" style="--icon: url(assets/apps/gallery.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appGallery">Gallery</span></li>
-            <li data-i18n-aria="appGames" aria-label="Games" data-i18n-title="appGames" title="Games"><span class="app-icon" style="--icon: url(assets/apps/games.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appGames">Games</span></li>
-            <li data-i18n-aria="appHome" aria-label="Home" data-i18n-title="appHome" title="Home"><span class="app-icon" style="--icon: url(assets/apps/home.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appHome">Home</span></li>
-            <li data-i18n-aria="appKeyboard" aria-label="Keyboard" data-i18n-title="appKeyboard" title="Keyboard"><span class="app-icon" style="--icon: url(assets/apps/keyboard.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appKeyboard">Keyboard</span></li>
-            <li data-i18n-aria="appMusic" aria-label="Music" data-i18n-title="appMusic" title="Music"><span class="app-icon" style="--icon: url(assets/apps/music.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appMusic">Music</span></li>
-            <li data-i18n-aria="appNotes" aria-label="Notes" data-i18n-title="appNotes" title="Notes"><span class="app-icon" style="--icon: url(assets/apps/notes.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appNotes">Notes</span></li>
-            <li data-i18n-aria="appPaint" aria-label="Paint" data-i18n-title="appPaint" title="Paint"><span class="app-icon" style="--icon: url(assets/apps/paint.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appPaint">Paint</span></li>
-            <li data-i18n-aria="appRecorder" aria-label="Recorder" data-i18n-title="appRecorder" title="Recorder"><span class="app-icon" style="--icon: url(assets/apps/recorder.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appRecorder">Recorder</span></li>
-            <li data-i18n-aria="appCinema" aria-label="Cinema" data-i18n-title="appCinema" title="Cinema"><span class="app-icon" style="--icon: url(assets/apps/cinema.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appCinema">Cinema</span></li>
-            <li data-i18n-aria="appMaps" aria-label="Maps" data-i18n-title="appMaps" title="Maps"><span class="app-icon" style="--icon: url(assets/apps/maps.svg?v=7)" aria-hidden="true"></span><span class="app-name" data-i18n="appMaps">Maps</span></li>
+            <li data-i18n-aria="appBooks" aria-label="Books" data-i18n-title="appBooks" title="Books"><span class="app-icon" style="--icon: url(assets/apps/books.svg?v=7)" aria-hidden="true"></span><span class="app-name">Books</span></li>
+            <li data-i18n-aria="appCalculator" aria-label="Calculator" data-i18n-title="appCalculator" title="Calculator"><span class="app-icon" style="--icon: url(assets/apps/calculator.svg?v=7)" aria-hidden="true"></span><span class="app-name">Calculator</span></li>
+            <li data-i18n-aria="appCalendar" aria-label="Calendar" data-i18n-title="appCalendar" title="Calendar"><span class="app-icon" style="--icon: url(assets/apps/calendar.svg?v=7)" aria-hidden="true"></span><span class="app-name">Calendar</span></li>
+            <li data-i18n-aria="appCamera" aria-label="Camera" data-i18n-title="appCamera" title="Camera"><span class="app-icon" style="--icon: url(assets/apps/camera.svg?v=7)" aria-hidden="true"></span><span class="app-name">Camera</span></li>
+            <li data-i18n-aria="appClock" aria-label="Clock" data-i18n-title="appClock" title="Clock"><span class="app-icon" style="--icon: url(assets/apps/clock.svg?v=7)" aria-hidden="true"></span><span class="app-name">Clock</span></li>
+            <li data-i18n-aria="appFiles" aria-label="Files" data-i18n-title="appFiles" title="Files"><span class="app-icon" style="--icon: url(assets/apps/files.svg?v=7)" aria-hidden="true"></span><span class="app-name">Files</span></li>
+            <li data-i18n-aria="appGallery" aria-label="Gallery" data-i18n-title="appGallery" title="Gallery"><span class="app-icon" style="--icon: url(assets/apps/gallery.svg?v=7)" aria-hidden="true"></span><span class="app-name">Gallery</span></li>
+            <li data-i18n-aria="appGames" aria-label="Games" data-i18n-title="appGames" title="Games"><span class="app-icon" style="--icon: url(assets/apps/games.svg?v=7)" aria-hidden="true"></span><span class="app-name">Games</span></li>
+            <li data-i18n-aria="appHome" aria-label="Home" data-i18n-title="appHome" title="Home"><span class="app-icon" style="--icon: url(assets/apps/home.svg?v=7)" aria-hidden="true"></span><span class="app-name">Home</span></li>
+            <li data-i18n-aria="appKeyboard" aria-label="Keyboard" data-i18n-title="appKeyboard" title="Keyboard"><span class="app-icon" style="--icon: url(assets/apps/keyboard.svg?v=7)" aria-hidden="true"></span><span class="app-name">Keyboard</span></li>
+            <li data-i18n-aria="appMusic" aria-label="Music" data-i18n-title="appMusic" title="Music"><span class="app-icon" style="--icon: url(assets/apps/music.svg?v=7)" aria-hidden="true"></span><span class="app-name">Music</span></li>
+            <li data-i18n-aria="appNotes" aria-label="Notes" data-i18n-title="appNotes" title="Notes"><span class="app-icon" style="--icon: url(assets/apps/notes.svg?v=7)" aria-hidden="true"></span><span class="app-name">Notes</span></li>
+            <li data-i18n-aria="appPaint" aria-label="Paint" data-i18n-title="appPaint" title="Paint"><span class="app-icon" style="--icon: url(assets/apps/paint.svg?v=7)" aria-hidden="true"></span><span class="app-name">Paint</span></li>
+            <li data-i18n-aria="appRecorder" aria-label="Recorder" data-i18n-title="appRecorder" title="Recorder"><span class="app-icon" style="--icon: url(assets/apps/recorder.svg?v=7)" aria-hidden="true"></span><span class="app-name">Recorder</span></li>
+            <li data-i18n-aria="appCinema" aria-label="Cinema" data-i18n-title="appCinema" title="Cinema"><span class="app-icon" style="--icon: url(assets/apps/cinema.svg?v=7)" aria-hidden="true"></span><span class="app-name">Cinema</span></li>
+            <li data-i18n-aria="appMaps" aria-label="Maps" data-i18n-title="appMaps" title="Maps"><span class="app-icon" style="--icon: url(assets/apps/maps.svg?v=7)" aria-hidden="true"></span><span class="app-name">Maps</span></li>
           </ul>
         </article>
       </section>

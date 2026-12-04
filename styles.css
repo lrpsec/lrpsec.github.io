@@ -154,6 +154,39 @@ main {
   padding: 4px 8px;
   margin-left: -8px;
   text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.masthead-icon {
+  display: block;
+  width: 1em;
+  height: 1em;
+  width: 1cap;
+  height: 1cap;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.masthead-icon-suite {
+  background: currentColor;
+  -webkit-mask: url("/assets/brutalist-apps.svg") center / contain no-repeat;
+  mask: url("/assets/brutalist-apps.svg") center / contain no-repeat;
+}
+
+[data-theme="BLACK"] .masthead-icon-lrpsec {
+  filter: invert(1);
+}
+
+.site-title:hover .masthead-icon-lrpsec,
+.site-title:focus-visible .masthead-icon-lrpsec {
+  filter: invert(1);
+}
+
+[data-theme="BLACK"] .site-title:hover .masthead-icon-lrpsec,
+[data-theme="BLACK"] .site-title:focus-visible .masthead-icon-lrpsec {
+  filter: none;
 }
 
 a.site-title {
@@ -457,7 +490,15 @@ a.site-title:focus-visible {
 }
 
 .app-list .app-name {
-  display: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .app-soon {
@@ -790,7 +831,19 @@ footer {
   .app-list li {
     padding: 4px 0;
     font-size: 11px;
-    letter-spacing: 0.06em;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
+
+  .app-list li {
+    font-size: 11px;
+    letter-spacing: 0;
   }
 }
 

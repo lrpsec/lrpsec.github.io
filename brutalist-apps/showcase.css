@@ -1,4 +1,4 @@
-@import url("../styles.css?v=17");
+@import url("../styles.css?v=27");
 
 a.site-title {
   text-decoration: none;
@@ -36,6 +36,9 @@ a.site-title {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
 }
 
 a.page-title {
@@ -1173,10 +1176,6 @@ body.lb-open {
   .shot-lb-ph.shot-frame-desktop {
     width: min(92vw, calc(90vh * 16 / 10), calc(100vw - 120px));
   }
-}
-
-body[data-i18n-page="privacy"] .page-title {
-  text-transform: none;
 }
 
 .privacy {
