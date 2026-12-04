@@ -689,10 +689,11 @@ a.page-title:focus-visible {
 }
 
 .shot-board {
+  --shot-gap: 12px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, min(280px, 34%));
+  grid-template-columns: minmax(0, 1791400fr) minmax(0, 505954fr);
   align-items: end;
-  gap: 16px;
+  gap: var(--shot-gap);
   width: 100%;
 }
 
@@ -701,6 +702,7 @@ a.page-title:focus-visible {
   gap: 12px;
   margin: 0;
   min-width: 0;
+  width: 100%;
 }
 
 .shot-row-desktop {
@@ -710,25 +712,26 @@ a.page-title:focus-visible {
 .shot-row-mobile {
   grid-template-columns: minmax(0, 1fr);
   width: 100%;
-  max-width: 280px;
-  justify-self: end;
+  max-width: none;
+  justify-self: stretch;
 }
 
 .shot-row-mobile .shot-frame {
   width: 100%;
   max-width: 100%;
-  margin-inline: auto 0;
+  margin-inline: 0;
 }
 
 .shot-row-mobile .shot-frame:has(img),
 .shot-row-mobile .shot-frame.has-img {
-  width: fit-content;
+  width: 100%;
 }
 
 .shot-row-mobile .shot-frame img {
   width: 100%;
   max-width: 100%;
   height: auto;
+  display: block;
 }
 
 .shot-item {
@@ -778,20 +781,54 @@ a.page-title:focus-visible {
 }
 
 .shot-frame-desktop {
-  aspect-ratio: 1366 / 738;
+  --shot-cw: 1536;
+  --shot-ch: 1024;
+  --shot-x: 79;
+  --shot-y: 111;
+  --shot-sw: 1378;
+  --shot-sh: 782;
+  aspect-ratio: 1378 / 782;
 }
 
 .shot-frame-mobile {
-  aspect-ratio: 390 / 674;
+  --shot-cw: 1024;
+  --shot-ch: 1536;
+  --shot-x: 193;
+  --shot-y: 94;
+  --shot-sw: 647;
+  --shot-sh: 1300;
+  aspect-ratio: 647 / 1300;
 }
 
 .shot-frame:has(img),
 .shot-frame.has-img {
-  aspect-ratio: auto;
+  overflow: hidden;
   border: 0;
   outline: none;
   box-shadow: none;
   background: transparent;
+}
+
+.shot-frame-desktop:has(img),
+.shot-frame-desktop.has-img {
+  aspect-ratio: 1378 / 782;
+}
+
+.shot-frame-mobile:has(img),
+.shot-frame-mobile.has-img {
+  aspect-ratio: 647 / 1300;
+}
+
+.shot-frame:has(img) img,
+.shot-frame.has-img img {
+  position: absolute;
+  width: calc(var(--shot-cw) / var(--shot-sw) * 100%);
+  height: calc(var(--shot-ch) / var(--shot-sh) * 100%);
+  max-width: none;
+  max-height: none;
+  left: calc(var(--shot-x) / var(--shot-sw) * -100%);
+  top: calc(var(--shot-y) / var(--shot-sh) * -100%);
+  object-fit: fill;
 }
 
 .shot-frame img {
@@ -859,13 +896,13 @@ a.page-title:focus-visible {
 }
 
 .shot-board.shot-board-single.shot-board-desktop .shot-row-desktop {
-  width: min(100%, calc(100% - 16px - 280px));
+  width: min(100%, calc((100% - var(--shot-gap)) * 1791400 / 2297354));
 }
 
 .shot-board.shot-board-single.shot-board-mobile .shot-row-mobile {
-  width: 100%;
+  width: min(100%, 280px);
   max-width: 280px;
-  grid-template-columns: minmax(0, 280px);
+  grid-template-columns: minmax(0, 1fr);
   justify-self: center;
 }
 
@@ -898,53 +935,25 @@ a.page-title:focus-visible {
     height: 100%;
   }
 
+  .shot-board {
+    --shot-gap: 8px;
+  }
+
   .shot-board:not(.shot-board-single) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, min(280px, 34%));
+    grid-template-columns: minmax(0, 1791400fr) minmax(0, 505954fr);
     align-items: end;
-    gap: 16px;
+    gap: var(--shot-gap);
   }
 
   .shot-board:not(.shot-board-single) .shot-row-desktop,
   .shot-board:not(.shot-board-single) .shot-row-mobile {
     min-width: 0;
-    min-height: 0;
+    width: 100%;
   }
 
   .shot-board:not(.shot-board-single) .shot-row-mobile {
-    width: auto;
-    max-width: 100%;
-    height: 0;
-    min-height: 100%;
-    justify-self: end;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-end;
-  }
-
-  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-item,
-  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-btn,
-  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame {
-    width: auto;
-    max-width: 100%;
-    min-width: 0;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-end;
-    background: transparent;
-  }
-
-  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-item {
-    height: 87%;
-  }
-
-  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-btn {
-    height: 100%;
+    max-width: none;
+    justify-self: stretch;
   }
 
   .shot-board:not(.shot-board-single) .shot-row-desktop .shot-frame:has(img),
@@ -954,43 +963,16 @@ a.page-title:focus-visible {
     border: 0;
     outline: none;
     box-shadow: none;
-    aspect-ratio: auto;
-    overflow: visible;
+    overflow: hidden;
     background: transparent;
-  }
-
-  .shot-board:not(.shot-board-single) .shot-row-desktop .shot-frame:has(img),
-  .shot-board:not(.shot-board-single) .shot-row-desktop .shot-frame.has-img {
     width: 100%;
-  }
-
-  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame:has(img),
-  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame.has-img {
-    width: auto;
-    height: 100%;
-    margin-inline: 0;
-  }
-
-  .shot-board:not(.shot-board-single) .shot-row-desktop .shot-frame img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame img {
-    width: auto;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    object-position: bottom right;
+    margin: 0;
   }
 
   .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame:not(:has(img)):not(.has-img),
   .shot-board:not(.shot-board-single) .shot-row-mobile .shot-frame.is-placeholder {
-    height: 100%;
-    width: auto;
-    aspect-ratio: 390 / 674;
+    width: 100%;
+    aspect-ratio: 647 / 1300;
   }
 }
 

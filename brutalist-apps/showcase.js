@@ -263,19 +263,11 @@
   function alignPanelDevices() {
     var board = panel.querySelector(".shot-board");
     if (!board) return;
-    var mob = board.querySelector(".shot-row-mobile img.is-ready");
-    if (!mob) return;
-    mob.style.maxHeight = "";
-    mob.style.width = "";
-    if (board.classList.contains("shot-board-single")) return;
-    if (window.matchMedia("(max-width: 800px)").matches) return;
-    mob.style.width = "100%";
-    var desk = board.querySelector(".shot-row-desktop img.is-ready");
-    if (!desk) return;
-    var cap = Math.floor(desk.getBoundingClientRect().height * 0.87);
-    if (cap > 0 && mob.getBoundingClientRect().height > cap) {
-      mob.style.width = "auto";
-      mob.style.maxHeight = cap + "px";
+    var imgs = board.querySelectorAll("img");
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].style.maxHeight = "";
+      imgs[i].style.width = "";
+      imgs[i].style.height = "";
     }
   }
 
