@@ -753,14 +753,14 @@ footer {
   }
 
   .app-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px 8px;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 8px 2px;
     max-width: 1120px;
     margin: 24px auto 0;
   }
 
   .app-list li {
-    padding: 8px 2px;
+    padding: 4px 0;
     font-size: 11px;
     letter-spacing: 0.06em;
   }
