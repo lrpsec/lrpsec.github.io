@@ -368,7 +368,7 @@ a.site-title:focus-visible {
 
 .panels {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
   flex: 1;
 }
 
@@ -378,10 +378,8 @@ a.site-title:focus-visible {
 }
 
 .projects {
-  border-right: 0;
-  border-bottom: 1px solid var(--ink);
-  text-align: center;
-  padding: 56px 40px 80px;
+  border-right: 1px solid var(--ink);
+  border-bottom: 0;
 }
 
 .panel h2 {
@@ -390,16 +388,11 @@ a.site-title:focus-visible {
   margin-bottom: 14px;
 }
 
-.projects h2 {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
 .project-head {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
   margin-bottom: 14px;
@@ -408,7 +401,7 @@ a.site-title:focus-visible {
 .project-title {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   gap: 12px;
   font-size: 28px;
@@ -427,18 +420,17 @@ a.site-title:focus-visible {
 .project p {
   font-size: 16px;
   max-width: 44em;
-  margin: 0 auto 16px;
-  text-align: center;
+  margin: 0 0 16px;
 }
 
 .app-list {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  justify-content: center;
+  grid-auto-rows: 1fr;
   align-items: start;
-  gap: 32px 20px;
-  max-width: 1120px;
-  margin: 36px auto 0;
+  gap: 8px 6px;
+  margin-top: 16px;
+  container-type: inline-size;
 }
 
 .app-list li {
@@ -447,21 +439,21 @@ a.site-title:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px;
+  gap: 0.25em;
   min-width: 0;
   box-sizing: border-box;
   border: 0;
-  padding: 8px 4px;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  line-height: 1.15;
+  padding: 0.4em 0.15em;
+  font-size: clamp(9px, 1.7cqi, 12px);
+  letter-spacing: 0;
+  line-height: 1.1;
   text-align: center;
 }
 
 .app-list .app-name {
   min-width: 0;
   width: 100%;
-  line-height: 1.15;
+  line-height: 1.1;
   overflow: hidden;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -475,8 +467,8 @@ a.site-title:focus-visible {
 }
 
 .app-icon {
-  width: 48px;
-  height: 48px;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
   background: var(--ink);
   -webkit-mask: var(--icon) center / contain no-repeat;
@@ -592,13 +584,6 @@ footer {
   outline: none;
 }
 
-@media (max-width: 900px) {
-  .app-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px 12px;
-  }
-}
-
 @media (max-width: 800px) {
 
   .masthead,
@@ -633,21 +618,6 @@ footer {
     height: 24px;
   }
 
-  .app-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px 12px;
-  }
-
-  .app-list li {
-    padding: 8px 2px;
-    font-size: 11px;
-    letter-spacing: 0.06em;
-  }
-
-  .app-list .app-icon {
-    width: 40px;
-    height: 40px;
-  }
 
   .visit,
   .link-list a {
@@ -683,8 +653,55 @@ footer {
     margin-right: 0;
   }
 
+}
+
+@media (max-width: 800px) and (orientation: portrait) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+
+  .links {
+    order: -1;
+  }
+
   .projects {
+    border-right: 0;
+    border-bottom: 1px solid var(--ink);
+    text-align: center;
     padding: 40px 20px 56px;
+  }
+
+  .projects h2 {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .project-head {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .project-title {
+    align-items: center;
+  }
+
+  .project p {
+    margin: 0 auto 16px;
+    text-align: center;
+  }
+
+  .app-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 8px;
+    max-width: 1120px;
+    margin: 24px auto 0;
+  }
+
+  .app-list li {
+    padding: 8px 2px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
   }
 }
 
