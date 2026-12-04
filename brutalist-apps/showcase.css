@@ -1035,7 +1035,10 @@ body.lb-open {
   width: auto;
   height: auto;
   object-fit: contain;
-  border: 1px solid var(--ink);
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  padding: 0;
   border-radius: 0;
   -webkit-user-drag: none;
   user-select: none;
