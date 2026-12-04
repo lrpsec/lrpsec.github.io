@@ -318,13 +318,6 @@ a.site-title:focus-visible {
   }
 }
 
-.handle {
-  margin-top: 16px;
-  font-size: 22px;
-  font-size: clamp(14px, 5cqi, 22px);
-  letter-spacing: 0.08em;
-}
-
 .role {
   margin-top: 20px;
   font-size: 20px;
@@ -662,10 +655,6 @@ footer {
     gap: 10px;
   }
 
-  .handle {
-    margin-top: 10px;
-  }
-
   .role {
     letter-spacing: 0.02em;
     margin-top: 12px;
@@ -735,6 +724,10 @@ footer {
     grid-row: 1;
     min-width: 0;
     container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: stretch;
   }
 
   .photo {
