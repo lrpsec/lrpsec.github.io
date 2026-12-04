@@ -655,6 +655,11 @@ footer {
     gap: 10px;
   }
 
+  .photo {
+    justify-self: center;
+    align-self: center;
+  }
+
   .role {
     letter-spacing: 0.02em;
     margin-top: 12px;
@@ -732,11 +737,13 @@ footer {
 
   .photo {
     grid-column: 2;
-    grid-row: 1;
+    grid-row: 1 / -1;
+    justify-self: center;
+    align-self: center;
   }
 
   .role {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 2;
     font-size: clamp(12.5px, 3.46vw, 16px);
     letter-spacing: 0;
