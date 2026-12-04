@@ -181,24 +181,15 @@ a.site-title:focus-visible {
   padding: 0;
   border: 1px solid var(--ink);
   border-radius: 0;
-  background: linear-gradient(to right, var(--ink) 50%, var(--paper) 50%);
+  background: var(--ink);
   cursor: pointer;
   flex-shrink: 0;
-}
-
-[data-theme="BLACK"] .theme-btn {
-  background: linear-gradient(to left, var(--ink) 50%, var(--paper) 50%);
 }
 
 .theme-btn:hover,
 .theme-btn:focus-visible {
   outline: none;
-  background: linear-gradient(to left, var(--ink) 50%, var(--paper) 50%);
-}
-
-[data-theme="BLACK"] .theme-btn:hover,
-[data-theme="BLACK"] .theme-btn:focus-visible {
-  background: linear-gradient(to right, var(--ink) 50%, var(--paper) 50%);
+  background: var(--paper);
 }
 
 .lang {
