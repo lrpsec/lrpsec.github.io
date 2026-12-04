@@ -466,13 +466,7 @@ a.site-title:focus-visible {
 }
 
 .app-list .app-name {
-  min-width: 0;
-  width: 100%;
-  line-height: 1.1;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  display: none;
 }
 
 .app-soon {
