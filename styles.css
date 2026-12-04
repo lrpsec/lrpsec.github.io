@@ -181,7 +181,7 @@ a.site-title:focus-visible {
   padding: 0;
   border: 1px solid var(--ink);
   border-radius: 0;
-  background: var(--ink);
+  background: linear-gradient(to right, var(--ink) 50%, var(--paper) 50%);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -189,7 +189,7 @@ a.site-title:focus-visible {
 .theme-btn:hover,
 .theme-btn:focus-visible {
   outline: none;
-  background: var(--paper);
+  background: linear-gradient(to left, var(--ink) 50%, var(--paper) 50%);
 }
 
 .lang {

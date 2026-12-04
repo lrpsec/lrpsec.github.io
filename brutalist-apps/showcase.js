@@ -247,8 +247,15 @@
     return decodeWait[url];
   }
 
+  var DEVICE_FILES = {
+    "camera-desktop-dark": 1,
+    "camera-desktop-light": 1,
+    "camera-mobile-dark": 1,
+    "camera-mobile-light": 1
+  };
+
   function isKnownMissingPanel(app, shot) {
-    return !(app && app.id === "camera");
+    return !(app && shot && DEVICE_FILES[app.id + "-" + shot.file]);
   }
 
   function alignPanelDevices() {
@@ -299,6 +306,10 @@
         el.parentNode.removeChild(el);
       }
     };
+    if (decodedImgs[src]) {
+      el.classList.add("is-ready");
+      return Promise.resolve(el);
+    }
     var p = el.decode ? el.decode() : Promise.resolve();
     return p.then(function () {
       el.classList.add("is-ready");
@@ -1116,8 +1127,24 @@
 
   renderFaq();
   initFaqMotion();
-  preloadPanelShots().then(function () {
-    var bootId = resolveId((location.hash || "").replace(/^#/, ""));
-    if (bootId && byId(bootId)) openApp(bootId, false);
+  function afterFirstPaint(fn) {
+    var start = function () {
+      if (typeof requestAnimationFrame === "function") {
+        requestAnimationFrame(function () { requestAnimationFrame(fn); });
+      } else {
+        setTimeout(fn, 0);
+      }
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", start);
+    } else {
+      start();
+    }
+  }
+  afterFirstPaint(function () {
+    preloadPanelShots().then(function () {
+      var bootId = resolveId((location.hash || "").replace(/^#/, ""));
+      if (bootId && byId(bootId)) openApp(bootId, false);
+    });
   });
 })();
