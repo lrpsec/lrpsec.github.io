@@ -334,6 +334,16 @@ a.site-title:focus-visible {
   max-width: 100%;
   text-transform: none;
   white-space: normal;
+  position: relative;
+}
+
+.role::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  border-top: 1px solid var(--ink);
 }
 
 .photo {
@@ -747,6 +757,14 @@ footer {
   .role {
     grid-column: 1 / -1;
     grid-row: 2;
+    font-size: clamp(12.5px, 3.46vw, 16px);
+    letter-spacing: 0;
+  }
+
+  @media (min-width: 360px) {
+    .role {
+      white-space: nowrap;
+    }
   }
 
   .panels {
