@@ -538,17 +538,45 @@ footer .link-icon {
 .link-list {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 36px;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 .link-list a {
-  width: fit-content;
-  justify-content: center;
-  align-items: center;
-  gap: 13px;
+  width: 100%;
   padding: 8px 15px;
   font-size: 18px;
+}
+
+.link-list a > .glitch-fx {
+  display: grid;
+  grid-template-columns: 1.15em minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+}
+
+.link-list .link-copy {
+  display: contents;
+}
+
+.link-list .link-icon {
+  justify-self: center;
+}
+
+.link-list .link-label {
+  justify-self: start;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.link-list .link-handle {
+  justify-self: end;
+  text-align: right;
+  white-space: nowrap;
 }
 
 footer {
@@ -688,6 +716,9 @@ footer {
     justify-content: flex-start;
     align-items: stretch;
     gap: 8px;
+    width: auto;
+    max-width: none;
+    margin-inline: 0;
   }
 
   .link-list a {
@@ -696,6 +727,25 @@ footer {
     padding: 6px 8px;
     font-size: 12px;
     letter-spacing: 0.05em;
+  }
+
+  .link-list a > .glitch-fx {
+    display: inherit;
+    grid-template-columns: none;
+    column-gap: inherit;
+    width: auto;
+  }
+
+  .link-list .link-copy {
+    display: inline-flex;
+  }
+
+  .link-list .link-icon,
+  .link-list .link-label,
+  .link-list .link-handle {
+    justify-self: auto;
+    text-align: inherit;
+    white-space: normal;
   }
 
   .projects {
