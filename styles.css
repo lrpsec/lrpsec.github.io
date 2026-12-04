@@ -378,15 +378,30 @@ a.site-title:focus-visible {
 }
 
 .projects {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  row-gap: 14px;
+  align-items: center;
   border-right: 1px solid var(--ink);
   border-bottom: 0;
 }
 
+.projects h2 {
+  grid-column: 1;
+  grid-row: 1;
+  margin-bottom: 0;
+  min-width: 0;
+}
+
 .projects .visit {
-  position: absolute;
-  top: 16px;
-  right: 40px;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.projects .project {
+  grid-column: 1 / -1;
 }
 
 .panel h2 {
@@ -546,16 +561,22 @@ footer .link-icon {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  justify-content: center;
+  justify-content: stretch;
   align-items: stretch;
-  gap: 36px;
-  width: max-content;
-  max-width: 100%;
-  margin-inline: auto;
+  gap: 16px;
+  width: 100%;
+  min-height: 0;
+}
+
+.link-list li {
+  flex: 1 1 0;
+  display: flex;
+  min-height: 0;
 }
 
 .link-list a {
   width: 100%;
+  flex: 1;
   padding: 7px 13px;
   font-size: 16px;
 }
@@ -690,11 +711,6 @@ footer {
     padding: 14px 16px;
   }
 
-  .projects .visit {
-    top: 14px;
-    right: 16px;
-  }
-
   .theme-btn {
     width: 26px;
     height: 26px;
@@ -721,68 +737,9 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  .links {
-    order: -1;
-    justify-content: flex-start;
-  }
-
-  .link-list {
-    flex: none;
-    justify-content: flex-start;
-    align-items: stretch;
-    gap: 8px;
-    width: auto;
-    max-width: none;
-    margin-inline: 0;
-  }
-
-  .link-list a {
-    width: auto;
-    gap: 10px;
-    padding: 6px 8px;
-    font-size: 12px;
-    letter-spacing: 0.05em;
-  }
-
-  .link-list a > .glitch-fx {
-    display: inherit;
-    grid-template-columns: none;
-    column-gap: inherit;
-    width: auto;
-  }
-
-  .link-list .link-copy {
-    display: inline-flex;
-  }
-
-  .link-list .link-icon,
-  .link-list .link-label,
-  .link-list .link-handle {
-    justify-self: auto;
-    text-align: inherit;
-    white-space: normal;
-  }
-
-  .link-list .link-handle {
-    font-size: 0.8em;
-  }
-
   .projects {
     border-right: 0;
     border-bottom: 1px solid var(--ink);
-    text-align: center;
-    padding: 40px 20px 56px;
-  }
-
-  .projects .visit {
-    position: static;
-    top: auto;
-    right: auto;
-  }
-
-  .projects h2 {
-    text-align: center;
-    margin-bottom: 28px;
   }
 
   .project-head {
