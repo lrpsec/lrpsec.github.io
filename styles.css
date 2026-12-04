@@ -473,15 +473,17 @@ a.site-title:focus-visible {
 }
 
 .app-list .app-name {
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   width: 100%;
   min-width: 0;
   text-align: center;
   line-height: 1.15;
   letter-spacing: 0;
-  white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .app-soon {
@@ -825,7 +827,7 @@ footer {
   }
 
   .app-list li {
-    font-size: 11px;
+    font-size: 9px;
     letter-spacing: 0;
   }
 }
