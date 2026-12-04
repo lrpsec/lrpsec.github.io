@@ -200,7 +200,6 @@ a.site-title:focus-visible {
   font: inherit;
   font-size: 13px;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: inherit;
   background: transparent;
   border: 1px solid var(--ink);

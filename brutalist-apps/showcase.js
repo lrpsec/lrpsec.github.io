@@ -3,23 +3,23 @@
     itch: {
       href: "https://lrpsec.itch.io/brutalist-apps",
       enabled: false,
-      label: "ITCH.IO"
+      label: "itch.io"
     },
     play: {
       href: "",
       enabled: false,
-      label: "GOOGLE PLAY"
+      label: "Google Play"
     },
     apple: {
       href: "",
       enabled: false,
-      label: "APP STORE"
+      label: "App Store"
     },
     github: {
       href: "https://github.com/lrpsec/brutalist-apps",
       enabled: true,
-      label: "GITHUB",
-      handle: "SOURCE"
+      label: "GitHub",
+      handle: "Source"
     }
   };
 
@@ -40,7 +40,7 @@
       var item = OUTLINKS[key];
       if (!item) return;
       var live = !!(item.enabled && item.href);
-      var soon = window.lrpsecT ? window.lrpsecT("comingSoon") : "COMING SOON";
+      var soon = window.lrpsecT ? window.lrpsecT("comingSoon") : "Coming soon";
       var handle = live ? (item.handle || "") : soon;
       var inner =
         (ICONS[key] || "") +
@@ -156,7 +156,7 @@
   });
 
   function soonLabel() {
-    return window.lrpsecT ? window.lrpsecT("comingSoon") : "COMING SOON";
+    return window.lrpsecT ? window.lrpsecT("comingSoon") : "Coming soon";
   }
 
   function refreshTiles() {

@@ -1,4 +1,4 @@
-@import url("../styles.css?v=16");
+@import url("../styles.css?v=17");
 
 a.site-title {
   text-decoration: none;
@@ -1185,6 +1185,7 @@ body.lb-open {
   line-height: 0.95;
   letter-spacing: -0.01em;
   margin: 0 0 12px;
+  text-transform: uppercase;
 }
 
 .privacy-lead {
