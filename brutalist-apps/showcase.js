@@ -220,7 +220,9 @@
   }
 
   function shotPath(appId, shot) {
-    return "assets/devices/" + appId + "-" + shot.file + ".png?v=4";
+    var key = appId + "-" + shot.file;
+    if (DEVICE_FILES[key]) return "assets/devices/" + key + ".png?v=5";
+    return "assets/devices/empty-" + shot.file + ".png?v=5";
   }
 
   var decodedImgs = Object.create(null);
@@ -255,7 +257,7 @@
   };
 
   function isKnownMissingPanel(app, shot) {
-    return !(app && shot && DEVICE_FILES[app.id + "-" + shot.file]);
+    return false;
   }
 
   function alignPanelDevices() {
