@@ -378,8 +378,15 @@ a.site-title:focus-visible {
 }
 
 .projects {
+  position: relative;
   border-right: 1px solid var(--ink);
   border-bottom: 0;
+}
+
+.projects .visit {
+  position: absolute;
+  top: 16px;
+  right: 40px;
 }
 
 .panel h2 {
@@ -683,6 +690,11 @@ footer {
     padding: 14px 16px;
   }
 
+  .projects .visit {
+    top: 14px;
+    right: 16px;
+  }
+
   .theme-btn {
     width: 26px;
     height: 26px;
@@ -760,6 +772,12 @@ footer {
     border-bottom: 1px solid var(--ink);
     text-align: center;
     padding: 40px 20px 56px;
+  }
+
+  .projects .visit {
+    position: static;
+    top: auto;
+    right: auto;
   }
 
   .projects h2 {
