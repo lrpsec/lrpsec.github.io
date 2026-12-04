@@ -532,19 +532,19 @@ footer .link-icon {
 .links {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .link-list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 28px;
 }
 
 .link-list a {
-  gap: 15px;
-  padding: 10px 18px;
-  font-size: 21px;
+  gap: 14px;
+  padding: 9px 16px;
+  font-size: 19px;
 }
 
 footer {
