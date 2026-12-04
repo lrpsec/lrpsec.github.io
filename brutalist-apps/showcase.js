@@ -221,7 +221,7 @@
 
   function shotPath(appId, shot) {
     var key = appId + "-" + shot.file;
-    if (DEVICE_FILES[key]) return "assets/devices/" + key + ".png?v=5";
+    if (DEVICE_FILES[key]) return "assets/devices/" + DEVICE_FILES[key] + ".png?v=5";
     return "assets/devices/empty-" + shot.file + ".png?v=5";
   }
 
@@ -250,10 +250,10 @@
   }
 
   var DEVICE_FILES = {
-    "camera-desktop-dark": 1,
-    "camera-desktop-light": 1,
-    "camera-mobile-dark": 1,
-    "camera-mobile-light": 1
+    "camera-desktop-dark": "empty-desktop-dark",
+    "camera-desktop-light": "empty-desktop-light",
+    "camera-mobile-dark": "empty-mobile-dark",
+    "camera-mobile-light": "empty-mobile-light"
   };
 
   function isKnownMissingPanel(app, shot) {
@@ -397,13 +397,48 @@
     if (mobileRow.childNodes.length) board.appendChild(mobileRow);
   }
 
+  function renderDescription(text, summaryEl, featEl) {
+    summaryEl.innerHTML = "";
+    if (featEl) {
+      featEl.innerHTML = "";
+      featEl.hidden = true;
+    }
+    var blocks = String(text || "").split(/\n\n+/);
+    var i, j, block, lines, paraLines, items, p, li, line;
+    for (i = 0; i < blocks.length; i++) {
+      block = blocks[i].trim();
+      if (!block) continue;
+      lines = block.split("\n");
+      paraLines = [];
+      items = [];
+      for (j = 0; j < lines.length; j++) {
+        line = lines[j].trim();
+        if (!line) continue;
+        if (/^-\s+/.test(line)) items.push(line.replace(/^-\s+/, ""));
+        else paraLines.push(line);
+      }
+      if (paraLines.length) {
+        p = document.createElement("p");
+        p.textContent = paraLines.join(" ");
+        summaryEl.appendChild(p);
+      }
+      if (items.length && featEl) {
+        for (j = 0; j < items.length; j++) {
+          li = document.createElement("li");
+          li.textContent = items[j];
+          featEl.appendChild(li);
+        }
+        featEl.hidden = false;
+      }
+    }
+  }
+
   function renderPanel(app) {
     panel.querySelector(".panel-name").textContent = appName(app);
     var blurbP = panel.querySelector(".panel-blurb");
     if (blurbP) blurbP.textContent = appCopy(app, "blurb");
-    panel.querySelector(".panel-summary").textContent = appCopy(app, "desc");
     var feat = panel.querySelector(".panel-features");
-    if (feat) { feat.innerHTML = ""; feat.hidden = true; }
+    renderDescription(appCopy(app, "desc"), panel.querySelector(".panel-summary"), feat);
     renderShots(app);
   }
 

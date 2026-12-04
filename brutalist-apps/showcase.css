@@ -359,15 +359,25 @@ a.page-title:focus-visible {
   text-align: center;
 }
 
+.panel-summary p {
+  margin: 0 0 1em;
+}
+
+.panel-summary p:last-child {
+  margin-bottom: 0;
+}
+
 .faq-item a {
   color: inherit;
   text-decoration: underline;
 }
 
 .panel-features {
-  margin: 0 0 18px;
+  margin: 0 auto 18px;
+  max-width: 40em;
   padding: 0;
   list-style: none;
+  text-align: left;
 }
 
 .panel-features li {
