@@ -1,23 +1,8 @@
-@import url("../styles.css?v=29");
+@import url("../styles.css?v=30");
 
 a.site-title {
   text-decoration: none;
   display: inline-block;
-}
-
-.masthead {
-  position: sticky;
-  top: 0;
-  background: var(--paper);
-  z-index: 5;
-}
-
-@media (max-width: 800px) {
-  /* Cover the sliver above the stuck bar: body has a 1px border, and mobile
-     sticky positioning can leave a gap where scrolling content shows through. */
-  .masthead {
-    box-shadow: 0 -20px 0 var(--paper);
-  }
 }
 
 .masthead-start {
