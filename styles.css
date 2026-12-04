@@ -330,20 +330,9 @@ a.site-title:focus-visible {
   font-size: 20px;
   font-size: clamp(13px, 4.2cqi, 20px);
   letter-spacing: 0.02em;
-  padding-top: 14px;
   max-width: 100%;
   text-transform: none;
   white-space: normal;
-  position: relative;
-}
-
-.role::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 44px;
-  border-top: 1px solid var(--ink);
 }
 
 .photo {
@@ -680,7 +669,6 @@ footer {
   .role {
     letter-spacing: 0.02em;
     margin-top: 12px;
-    padding-top: 10px;
   }
 
   .project-title {
