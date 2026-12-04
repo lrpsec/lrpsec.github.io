@@ -519,28 +519,18 @@ a.page-title:focus-visible {
     padding: 10px 16px;
   }
 
-  .apps-grid {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 10px 0;
-  }
-
   .app-tile {
-    padding: 6px 0 4px;
-    font-size: 10px;
-  }
-
-  .app-tile > .glitch-fx {
-    gap: 4px;
+    padding: 8px 2px;
+    font-size: 11px;
   }
 
   .app-tile-soon {
-    top: calc(1.15 * 10px + 4px);
+    top: calc(1.15 * 12px + 5px);
   }
 
   .app-tile .app-icon {
-    width: min(40px, 100%);
-    height: auto;
-    aspect-ratio: 1;
+    width: 40px;
+    height: 40px;
   }
 
   .hero-link {
