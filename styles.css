@@ -529,10 +529,17 @@ footer .link-icon {
   outline: none;
 }
 
+.links {
+  display: flex;
+  flex-direction: column;
+}
+
 .link-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  flex: 1;
+  justify-content: space-evenly;
+  gap: 16px;
 }
 
 footer {
@@ -665,6 +672,12 @@ footer {
 
   .links {
     order: -1;
+  }
+
+  .link-list {
+    flex: none;
+    justify-content: flex-start;
+    gap: 8px;
   }
 
   .projects {
