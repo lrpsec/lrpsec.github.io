@@ -136,7 +136,7 @@
   }
 
   function iconUrl(id) {
-    return "/brutalist-apps/icons/" + id + ".svg?v=8";
+    return "/brutalist-apps/icons/" + id + ".svg?v=9";
   }
 
   function updateThemeLabels() {
