@@ -27,7 +27,7 @@
     if (media.addEventListener) media.addEventListener("change", onChange);
   }
 
-  /* Keep "Cybersecurity Professional | Founder of BRUTALIST SUITE" on one line in every language and width. */
+  /* Keep "Cybersecurity Professional | Founder of Brutalist Suite" on one line in every language and width. */
   function fitRole() {
     document.querySelectorAll("[data-role]").forEach(function (el) {
       el.style.fontSize = "";
