@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Composite a screenshot into a Brutalist Apps device mockup.
+"""Composite a screenshot into a BareSuite device mockup.
 
 The light site theme uses the black-framed device; the dark site theme
 uses the white-framed device. The green screen in the mockup is replaced
