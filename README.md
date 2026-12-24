@@ -6,8 +6,8 @@ This repository is served with GitHub Pages.
 
 - Personal site: [lrpsec.com](https://lrpsec.com)
 - BARESUITE: [baresuite.lrpsec.com](https://baresuite.lrpsec.com/)
-- BARESUITE project: [lrpsec/brutalist-apps](https://github.com/lrpsec/baresuite)
+- BARESUITE project: [lrpsec/baresuite](https://github.com/lrpsec/baresuite)
 
-BARESUITE is a suite of minimal apps for desktop and mobile. The apps are free and open source under the MIT license, with no ads and no tracking. See the [brutalist-apps](https://github.com/lrpsec/baresuite) repository for the license, downloads and documentation.
+BARESUITE is a suite of minimal apps for desktop and mobile. The apps are free and open source under the MIT license, with no ads and no tracking. See the [baresuite](https://github.com/lrpsec/baresuite) repository for the license, downloads and documentation.
 
 The Chakra Petch typeface used on the site is licensed under the SIL Open Font License. See [licenses/OFL.txt](licenses/OFL.txt).
