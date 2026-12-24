@@ -152,13 +152,13 @@ main { display: block; }
 .link-list { margin-top: 4px; }
 .link-list li { border-bottom: 1px solid var(--red); }
 .link-list a {
-  display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: baseline;
-  padding: 14px 0; font-size: 22px;
+  display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center;
+  padding: 14px 0; font-size: 18px; font-weight: 400;
 }
 .link-list a:hover { text-decoration: none; }
 .link-list a:hover .link-name { text-decoration: underline; text-underline-offset: 3px; }
 .link-list .idx { font-size: 12px; letter-spacing: 0.06em; }
-.link-list .link-handle { font-size: 16px; }
+.link-list .link-handle { font-size: 15px; font-weight: 400; text-align: right; white-space: nowrap; }
 .link-list .arrow { text-align: right; color: var(--red); }
 
 .contact-mail { display: inline-block; margin-top: 20px; font-size: 40px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
@@ -197,8 +197,6 @@ footer a { color: var(--red); }
   .app-grid li:nth-child(-n+4) { flex: 1 0 25%; }
   .app-grid .app-icon { width: 28px; height: 28px; }
   .app-grid .app-name { font-size: 11px; }
-  .link-list a { grid-template-columns: 1fr auto; column-gap: 10px; padding: 12px 0; font-size: 17px; }
-  .link-list .link-handle { font-size: 13px; }
   .contact-mail { margin-top: 14px; font-size: 22px; }
   footer { padding: 16px var(--pad); font-size: 12px; }
 }
