@@ -150,13 +150,13 @@ main { display: block; }
 .app-grid .app-name { font-size: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .link-list { margin-top: 4px; }
-.link-list li { border-bottom: 1px solid var(--red); }
+.link-list li { border-bottom: 1px solid var(--ink); }
 .link-list a {
   display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center;
   padding: 14px 0; font-size: 18px; font-weight: 400;
 }
 .link-list a:hover { text-decoration: none; }
-.link-list a:hover .link-name { text-decoration: underline; text-underline-offset: 3px; }
+.link-list a:hover .link-name { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
 .link-list .idx { font-size: 12px; letter-spacing: 0.06em; }
 .link-list .link-handle { font-size: 15px; font-weight: 400; text-align: right; white-space: nowrap; }
 .link-list .arrow { text-align: right; color: var(--red); }
@@ -167,7 +167,7 @@ footer {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
   padding: 18px var(--pad); border-top: 1px solid var(--ink); font-size: 14px;
 }
-footer a { color: var(--red); }
+footer a:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
 
 @media (min-width: 1500px) { .fullname { font-size: 132px; } }
 
