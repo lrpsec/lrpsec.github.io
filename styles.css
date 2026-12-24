@@ -32,6 +32,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; }
 img { max-width: 100%; }
 ::selection { background: var(--ink); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
 .skip {
   position: absolute; left: -9999px; top: 0; z-index: 20;
@@ -62,7 +63,7 @@ img { max-width: 100%; }
   cursor: pointer; font-size: 14px; white-space: nowrap;
 }
 .lang-menu button:hover, .lang-menu button:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
-.lang-menu button[aria-current="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.lang-menu button[aria-current="true"] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .theme-btn {
   cursor: pointer; background: transparent; color: inherit;
   border: 1px solid currentColor; width: 30px; height: 26px;
@@ -131,6 +132,8 @@ main { display: block; }
 .project-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; margin-top: 24px; }
 .project-title { font-size: 30px; font-weight: 400; }
 .project-title a { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+/* Brutalist Suite link: red underline on hover/focus */
+.project-title a:hover, .project-title a:focus-visible { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
 .bare-logo { width: 34px; height: 34px; }
 .tagline { margin-top: 12px; font-size: 16px; }
 .license { margin-top: 6px; font-size: 16px; }
