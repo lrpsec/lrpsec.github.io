@@ -40,59 +40,39 @@ img { max-width: 100%; }
 .skip:focus { left: 0; }
 
 /* Header tools: language + theme, same behaviour as lrpsec.com */
-.tools { display: flex; align-items: center; gap: 12px; }
+.tools { display: flex; align-items: center; gap: 10px; }
 .lang { position: relative; }
 .lang-btn {
-  font: inherit;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  color: inherit;
-  background: transparent;
-  border: 1px solid var(--ink);
-  min-height: 26px;
-  padding: 0 8px;
-  cursor: pointer;
+  cursor: pointer; background: transparent; color: inherit;
+  border: 1px solid currentColor; padding: 3px 8px;
+  font-size: 11px; letter-spacing: 1.2px;
+  display: inline-flex; gap: 5px; align-items: center;
 }
-.lang-btn:hover, .lang-btn:focus-visible, .lang-btn[aria-expanded="true"] { background: var(--ink); color: var(--paper); outline: none; }
+.caret { font-size: 9px; }
 .lang-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  z-index: 8;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  background: var(--paper);
-  border: 1px solid var(--ink);
-  min-width: 16.5em;
+  position: absolute; right: 0; top: calc(100% + 6px);
+  margin: 0; padding: 4px 0; list-style: none;
+  min-width: 190px; z-index: 50;
+  background: var(--paper); border: 1px solid var(--ink);
 }
-.lang-menu[hidden] { display: none; }
+.lang-menu[hidden] { display: none !important; }
 .lang-menu button {
-  font: inherit;
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--ink);
-  width: 100%;
-  text-align: left;
-  padding: 8px 12px;
-  cursor: pointer;
-  white-space: nowrap;
+  display: block; width: 100%; text-align: left;
+  background: transparent; border: 0; padding: 8px 14px;
+  cursor: pointer; font-size: 14px; white-space: nowrap;
 }
-.lang-menu li:last-child button { border-bottom: 0; }
-.lang-menu button:hover, .lang-menu button:focus-visible, .lang-menu button[aria-current="true"] { background: var(--ink); color: var(--paper); outline: none; }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+.lang-menu button[aria-current="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .theme-btn {
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: 1px solid var(--ink);
-  background: linear-gradient(to right, var(--ink) 50%, var(--paper) 50%);
-  cursor: pointer;
-  flex-shrink: 0;
+  cursor: pointer; background: transparent; color: inherit;
+  border: 1px solid currentColor; width: 30px; height: 26px;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; flex-shrink: 0;
 }
-.theme-btn:hover, .theme-btn:focus-visible { outline: none; background: linear-gradient(to left, var(--ink) 50%, var(--paper) 50%); }
+.theme-btn svg { width: 16px; height: 16px; display: block; }
+.ic-moon { display: none !important; }
+[data-theme="BLACK"] .ic-sun { display: none !important; }
+[data-theme="BLACK"] .ic-moon { display: block !important; }
 
 .masthead { position: sticky; top: 0; z-index: 5; background: var(--paper); }
 
@@ -114,10 +94,10 @@ footer { margin-top: auto; }
 /* ---------- 01 Swiss Dossier ---------- */
 :root { --pad: 40px; }
 .masthead {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 0 var(--pad); height: 52px; border-bottom: 1px solid var(--ink);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 18px 28px; border-bottom: 1px solid var(--ink);
 }
-.site-title { font-size: 17px; letter-spacing: 0.06em; }
+.site-title { font-weight: 600; font-size: 17px; letter-spacing: 2px; }
 main { display: block; }
 
 .sec { padding: 0 var(--pad) 36px; }
@@ -198,8 +178,8 @@ footer {
 
 @media (max-width: 760px) {
   :root { --pad: 16px; }
-  .masthead { height: 44px; }
-  .site-title { font-size: 15px; }
+  .masthead { padding: 14px 18px; }
+  .site-title { font-size: 17px; }
   .sec { padding-bottom: 24px; }
   .identity { padding-top: 18px; }
   .sec-top { margin-bottom: 18px; }

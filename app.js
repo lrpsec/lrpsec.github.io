@@ -8,7 +8,7 @@
   function current() { return root.getAttribute("data-theme") === "BLACK" ? "BLACK" : "WHITE"; }
   function apply(theme, persist) {
     root.setAttribute("data-theme", theme);
-    if (colorMeta) colorMeta.setAttribute("content", theme === "BLACK" ? "#000000" : "#FFFFFF");
+    if (colorMeta) colorMeta.setAttribute("content", theme === "BLACK" ? "#12110e" : "#f4f1ea");
     if (btn) {
       btn.setAttribute("aria-pressed", theme === "BLACK" ? "true" : "false");
       btn.setAttribute("aria-label", window.lrpsecT ? window.lrpsecT("theme") : "Theme");
