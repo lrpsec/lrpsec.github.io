@@ -135,17 +135,22 @@ main { display: block; }
 .tagline { margin-top: 12px; font-size: 16px; }
 .license { margin-top: 6px; font-size: 16px; }
 
+/* Desktop: 7 + 6 staggered. 14 half-columns; each icon spans 2.
+   Top row fills cols 1-14; bottom row starts at col 2 so its 6 icons
+   sit on the midpoints between the 7 icons above. */
 .app-grid {
-  display: flex; flex-wrap: wrap;
-  border: 1px solid var(--ink); border-bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  border: 1px solid var(--ink);
   align-self: start;
 }
 .app-grid li {
-  flex: 1 0 14.28%;
+  grid-column: span 2;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 12px 4px 10px; min-width: 0;
-  border-bottom: 1px solid var(--ink);
 }
+.app-grid li:nth-child(-n+7) { border-bottom: 1px solid var(--ink); }
+.app-grid li:nth-child(8) { grid-column: 2 / span 2; }
 .app-grid .app-icon { width: 32px; height: 32px; }
 .app-grid .app-name { font-size: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -193,8 +198,23 @@ footer a:hover { text-decoration: underline; text-decoration-color: var(--red); 
   .bare-logo { width: 28px; height: 28px; }
   .tagline { font-size: 15px; }
   .license { font-size: 15px; }
-  .app-grid li { flex: 1 0 33.3%; }
-  .app-grid li:nth-child(-n+4) { flex: 1 0 25%; }
+  /* Mobile: 4 + 3 + 3 + 3 staggered. 8 half-columns; each icon spans 2.
+     Row 1 fills cols 1-8; rows 2-4 start at col 2 so their icons sit on
+     the midpoints between the 4 icons of row 1. */
+  .app-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .app-grid li, .app-grid li:nth-child(n+5) { grid-column: span 2; border-bottom: 0; }
+  .app-grid li:nth-child(-n+4) { border-bottom: 1px solid var(--ink); }
+  .app-grid li:nth-child(5),
+  .app-grid li:nth-child(8),
+  .app-grid li:nth-child(11) { grid-column: 2 / span 2; }
+  /* Full-width dividers under the inset 3-icon rows 2 and 3 */
+  .app-grid li:nth-child(5),
+  .app-grid li:nth-child(8) { position: relative; }
+  .app-grid li:nth-child(5)::after,
+  .app-grid li:nth-child(8)::after {
+    content: ""; position: absolute; bottom: 0; left: -50%; width: 400%;
+    border-bottom: 1px solid var(--ink); pointer-events: none;
+  }
   .app-grid .app-icon { width: 28px; height: 28px; }
   .app-grid .app-name { font-size: 11px; }
   .link-list a { grid-template-columns: 1fr auto 20px; padding: 12px 0; font-size: 17px; }
