@@ -7,8 +7,8 @@
 }
 
 :root,
-[data-theme="WHITE"] { --paper: #f4f1ea; --ink: #0a0a0a; --red: #e4321b; color-scheme: light; }
-[data-theme="BLACK"] { --paper: #12110e; --ink: #f1ede3; --red: #ff5a40; color-scheme: dark; }
+[data-theme="WHITE"] { --paper: #FFFFFF; --ink: #000000; --red: #FF0000; color-scheme: light; }
+[data-theme="BLACK"] { --paper: #000000; --ink: #FFFFFF; --red: #FF0000; color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; }
 html { -webkit-text-size-adjust: 100%; background: var(--paper); }
