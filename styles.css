@@ -7,8 +7,8 @@
 }
 
 :root,
-[data-theme="WHITE"] { --paper: #FFFFFF; --ink: #000000; color-scheme: light; }
-[data-theme="BLACK"] { --paper: #000000; --ink: #FFFFFF; color-scheme: dark; }
+[data-theme="WHITE"] { --paper: #f4f1ea; --ink: #0a0a0a; --red: #e4321b; color-scheme: light; }
+[data-theme="BLACK"] { --paper: #12110e; --ink: #f1ede3; --red: #ff5a40; color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; }
 html { -webkit-text-size-adjust: 100%; background: var(--paper); }
@@ -141,12 +141,12 @@ main { display: block; }
   border-top: 1px solid var(--ink); padding-top: 10px;
 }
 .sec-label h2 { font-size: 13px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
-.sec-label .num, .sec-top .num { margin-right: 14px; }
+.sec-label .num, .sec-top .num { margin-right: 14px; color: var(--red); }
 .visit {
   font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
   border: 1px solid var(--ink); padding: 3px 10px; white-space: nowrap;
 }
-.visit:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+.visit:hover { background: var(--red); border-color: var(--red); color: var(--paper); text-decoration: none; }
 
 .project-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; margin-top: 24px; }
 .project-title { font-size: 30px; font-weight: 400; }
@@ -179,7 +179,7 @@ main { display: block; }
 .link-list a:hover .link-name { text-decoration: underline; text-underline-offset: 3px; }
 .link-list .idx { font-size: 12px; letter-spacing: 0.06em; }
 .link-list .link-handle { font-size: 16px; }
-.link-list .arrow { text-align: right; }
+.link-list .arrow { text-align: right; color: var(--red); }
 
 .contact-mail { display: inline-block; margin-top: 20px; font-size: 40px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 
