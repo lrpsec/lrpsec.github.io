@@ -228,7 +228,6 @@ footer a:hover { text-decoration: underline; text-decoration-color: var(--red); 
 
 /* ===== Swiss red at-rest accents ===== */
 ::selection { background: var(--red); color: #FFFFFF; }
-.masthead { border-top: 3px solid var(--red); }
 .lang-btn .caret { color: var(--red); }
 .role { border-left: 3px solid var(--red); padding-left: 12px; }
 .visit span[aria-hidden] { color: var(--red); }
