@@ -1,13 +1,13 @@
 # lrpsec.com
 
-Source for [lrpsec.com](https://lrpsec.com), the personal site of Lucas Petruccelli, and for [BARESUITE](https://baresuite.lrpsec.com/).
+Source for [lrpsec.com](https://lrpsec.com), the personal site of Lucas Petruccelli, and for [BRUTALIST SUITE](https://brutalistsuite.lrpsec.com/).
 
 This repository is served with GitHub Pages.
 
 - Personal site: [lrpsec.com](https://lrpsec.com)
-- BARESUITE: [baresuite.lrpsec.com](https://baresuite.lrpsec.com/)
-- BARESUITE project: [lrpsec/baresuite](https://github.com/lrpsec/baresuite)
+- BRUTALIST SUITE: [brutalistsuite.lrpsec.com](https://brutalistsuite.lrpsec.com/)
+- BRUTALIST SUITE project: [lrpsec/brutalistsuite](https://github.com/lrpsec/brutalistsuite)
 
-BARESUITE is a suite of minimal apps for desktop and mobile. The apps are free and open source under the MIT license, with no ads and no tracking. See the [baresuite](https://github.com/lrpsec/baresuite) repository for the license, downloads and documentation.
+BRUTALIST SUITE is a suite of minimal apps for desktop and mobile. The apps are free and open source under the MIT license, with no ads and no tracking. See the [brutalistsuite](https://github.com/lrpsec/brutalistsuite) repository for the license, downloads and documentation.
 
 The Chakra Petch typeface used on the site is licensed under the SIL Open Font License. See [licenses/OFL.txt](licenses/OFL.txt).

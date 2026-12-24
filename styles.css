@@ -128,9 +128,9 @@ main { display: block; }
 }
 .visit:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); text-decoration: none; }
 
-.project-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; margin-top: 24px; }
+.project-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; margin-top: 24px; }
 .project-title { font-size: 30px; font-weight: 400; }
-.project-title a { display: inline-flex; align-items: center; gap: 12px; }
+.project-title a { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
 .bare-logo { width: 34px; height: 34px; }
 .tagline { margin-top: 12px; font-size: 16px; }
 .license { margin-top: 6px; font-size: 16px; }
@@ -152,13 +152,13 @@ main { display: block; }
 .link-list { margin-top: 4px; }
 .link-list li { border-bottom: 1px solid var(--ink); }
 .link-list a {
-  display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center;
-  padding: 14px 0; font-size: 18px; font-weight: 400;
+  display: grid; grid-template-columns: 1fr 1fr 24px; align-items: baseline;
+  padding: 14px 0; font-size: 22px;
 }
 .link-list a:hover { text-decoration: none; }
 .link-list a:hover .link-name { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
 .link-list .idx { font-size: 12px; letter-spacing: 0.06em; }
-.link-list .link-handle { font-size: 15px; font-weight: 400; text-align: right; white-space: nowrap; }
+.link-list .link-handle { font-size: 16px; }
 .link-list .arrow { text-align: right; color: var(--red); }
 
 .contact-mail { display: inline-block; margin-top: 20px; font-size: 40px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
@@ -197,6 +197,8 @@ footer a:hover { text-decoration: underline; text-decoration-color: var(--red); 
   .app-grid li:nth-child(-n+4) { flex: 1 0 25%; }
   .app-grid .app-icon { width: 28px; height: 28px; }
   .app-grid .app-name { font-size: 11px; }
+  .link-list a { grid-template-columns: 1fr auto 20px; padding: 12px 0; font-size: 17px; }
+  .link-list .link-handle { font-size: 13px; }
   .contact-mail { margin-top: 14px; font-size: 22px; }
   footer { padding: 16px var(--pad); font-size: 12px; }
 }
