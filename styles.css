@@ -153,8 +153,7 @@ main { display: block; }
 .link-list li { border-bottom: 1px solid var(--ink); }
 .link-list a {
   display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center;
-  max-width: 340px; width: 100%; margin: 0 auto;
-  padding: 14px 20px; font-size: 18px; font-weight: 400;
+  padding: 14px 0; font-size: 18px; font-weight: 400;
 }
 .link-list a:hover { text-decoration: none; }
 .link-list a:hover .link-name { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
