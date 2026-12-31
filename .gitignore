@@ -1,0 +1,23 @@
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local temporary output
+/tmp/
+/temp/
+*.log
+node_modules/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
