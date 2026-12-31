@@ -272,7 +272,7 @@ footer a:hover { text-decoration: underline; text-decoration-color: var(--red); 
 
 /* Touch targets: at least 44 x 44 px at 768 px and below, hit area only (look unchanged) */
 @media (max-width: 768px) {
-  .lang-btn, .theme-btn, .visit, .project-title a, footer a, .skip { position: relative; }
+  .lang-btn, .theme-btn, .visit, .project-title a, footer a { position: relative; }
   .lang-btn::after, .theme-btn::after, .visit::after, .project-title a::after, footer a::after {
     content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
     width: max(100%, 44px); height: max(100%, 44px);
