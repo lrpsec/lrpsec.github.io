@@ -17,8 +17,6 @@
       "visit": "Visit",
       "suiteTagline": "A suite of minimal apps for desktop and mobile.",
       "suiteLicense": "Free and open source under the MIT license. No ads and no tracking.",
-      "contact": "Contact",
-      "apps": "APPS",
       "appBooks": "Books",
       "appCalculator": "Calculator",
       "appCalendar": "Calendar",
@@ -32,17 +30,15 @@
       "appRecorder": "Recorder",
       "appCinema": "Cinema",
       "appMaps": "Maps",
+      "comingSoon": "Coming soon",
       "extraApps": "Extra apps",
       "appGames": "Games",
       "appHome": "Home",
       "appKeyboard": "Keyboard",
+      "notFound": "Page not found",
+      "notFoundText": "This page does not exist.",
+      "backHome": "Back to lrpsec.com",
       "identity": "Identity",
-      "name": "Name",
-      "alias": "Alias",
-      "roleLabel": "Role",
-      "founder": "Founder",
-      "founderOf": "Founder of",
-      "roleCyberShort": "Cybersecurity Professional"
     },
     "es": {
       "skip": "Saltar al contenido",
@@ -56,8 +52,6 @@
       "visit": "Visitar",
       "suiteTagline": "Una suite de aplicaciones mínimas para escritorio y móvil.",
       "suiteLicense": "Gratis y de código abierto bajo la licencia MIT. Sin anuncios y sin rastreo.",
-      "contact": "Contacto",
-      "apps": "APLICACIONES",
       "appBooks": "Libros",
       "appCalculator": "Calculadora",
       "appCalendar": "Calendario",
@@ -71,17 +65,15 @@
       "appRecorder": "Grabadora",
       "appCinema": "Cine",
       "appMaps": "Mapas",
+      "comingSoon": "Próximamente",
       "extraApps": "Aplicaciones adicionales",
       "appGames": "Juegos",
       "appHome": "Inicio",
       "appKeyboard": "Teclado",
+      "notFound": "Página no encontrada",
+      "notFoundText": "Esta página no existe.",
+      "backHome": "Volver a lrpsec.com",
       "identity": "Identidad",
-      "name": "Nombre",
-      "alias": "Alias",
-      "roleLabel": "Rol",
-      "founder": "Fundador",
-      "founderOf": "Fundador de",
-      "roleCyberShort": "Profesional de ciberseguridad"
     },
     "pt-BR": {
       "skip": "Pular para o conteúdo",
@@ -95,8 +87,6 @@
       "visit": "Visitar",
       "suiteTagline": "Uma suíte de aplicativos mínimos para computador e celular.",
       "suiteLicense": "Grátis e de código aberto sob a licença MIT. Sem anúncios e sem rastreamento.",
-      "contact": "Contato",
-      "apps": "APLICATIVOS",
       "appBooks": "Livros",
       "appCalculator": "Calculadora",
       "appCalendar": "Calendário",
@@ -110,17 +100,15 @@
       "appRecorder": "Gravador",
       "appCinema": "Cinema",
       "appMaps": "Mapas",
+      "comingSoon": "Em breve",
       "extraApps": "Aplicativos extras",
       "appGames": "Jogos",
       "appHome": "Início",
       "appKeyboard": "Teclado",
+      "notFound": "Página não encontrada",
+      "notFoundText": "Esta página não existe.",
+      "backHome": "Voltar para lrpsec.com",
       "identity": "Identidade",
-      "name": "Nome",
-      "alias": "Alias",
-      "roleLabel": "Função",
-      "founder": "Fundador",
-      "founderOf": "Fundador de",
-      "roleCyberShort": "Profissional de cibersegurança"
     },
     "pt-PT": {
       "skip": "Saltar para o conteúdo",
@@ -134,8 +122,6 @@
       "visit": "Visitar",
       "suiteTagline": "Uma suite de aplicações mínimas para computador e telemóvel.",
       "suiteLicense": "Gratuita e de código aberto ao abrigo da licença MIT. Sem anúncios e sem rastreio.",
-      "contact": "Contacto",
-      "apps": "APLICAÇÕES",
       "appBooks": "Livros",
       "appCalculator": "Calculadora",
       "appCalendar": "Calendário",
@@ -149,17 +135,15 @@
       "appRecorder": "Gravador",
       "appCinema": "Cinema",
       "appMaps": "Mapas",
+      "comingSoon": "Brevemente",
       "extraApps": "Aplicações extra",
       "appGames": "Jogos",
       "appHome": "Início",
       "appKeyboard": "Teclado",
+      "notFound": "Página não encontrada",
+      "notFoundText": "Esta página não existe.",
+      "backHome": "Voltar a lrpsec.com",
       "identity": "Identidade",
-      "name": "Nome",
-      "alias": "Alias",
-      "roleLabel": "Função",
-      "founder": "Fundador",
-      "founderOf": "Fundador de",
-      "roleCyberShort": "Profissional de cibersegurança"
     },
     "fr": {
       "skip": "Aller au contenu",
@@ -173,12 +157,10 @@
       "visit": "Visiter",
       "suiteTagline": "Une suite d'applications minimales pour ordinateur et mobile.",
       "suiteLicense": "Gratuit et open source sous la licence MIT. Sans publicité et sans traçage.",
-      "contact": "Contact",
-      "apps": "APPLICATIONS",
       "appBooks": "Livres",
       "appCalculator": "Calculatrice",
       "appCalendar": "Calendrier",
-      "appCamera": "Appareil Photo",
+      "appCamera": "Appareil photo",
       "appClock": "Horloge",
       "appFiles": "Fichiers",
       "appGallery": "Galerie",
@@ -188,17 +170,15 @@
       "appRecorder": "Enregistreur",
       "appCinema": "Cinéma",
       "appMaps": "Cartes",
+      "comingSoon": "Bientôt",
       "extraApps": "Applications supplémentaires",
       "appGames": "Jeux",
       "appHome": "Accueil",
       "appKeyboard": "Clavier",
+      "notFound": "Page introuvable",
+      "notFoundText": "Cette page n'existe pas.",
+      "backHome": "Retour à lrpsec.com",
       "identity": "Identité",
-      "name": "Nom",
-      "alias": "Alias",
-      "roleLabel": "Rôle",
-      "founder": "Fondateur",
-      "founderOf": "Fondateur de",
-      "roleCyberShort": "Professionnel de la cybersécurité"
     },
     "de": {
       "skip": "Zum Inhalt springen",
@@ -212,10 +192,8 @@
       "visit": "Besuchen",
       "suiteTagline": "Eine Suite minimaler Apps für Desktop und Mobilgeräte.",
       "suiteLicense": "Kostenlos und Open Source unter der MIT-Lizenz. Keine Werbung und kein Tracking.",
-      "contact": "Kontakt",
-      "apps": "APPS",
       "appBooks": "Bücher",
-      "appCalculator": "Taschenrechner",
+      "appCalculator": "Rechner",
       "appCalendar": "Kalender",
       "appCamera": "Kamera",
       "appClock": "Uhr",
@@ -227,17 +205,15 @@
       "appRecorder": "Rekorder",
       "appCinema": "Kino",
       "appMaps": "Karten",
+      "comingSoon": "Demnächst",
       "extraApps": "Zusätzliche Apps",
       "appGames": "Spiele",
-      "appHome": "Startseite",
+      "appHome": "Start",
       "appKeyboard": "Tastatur",
+      "notFound": "Seite nicht gefunden",
+      "notFoundText": "Diese Seite gibt es nicht.",
+      "backHome": "Zurück zu lrpsec.com",
       "identity": "Identität",
-      "name": "Name",
-      "alias": "Alias",
-      "roleLabel": "Rolle",
-      "founder": "Gründer",
-      "founderOf": "Gründer von",
-      "roleCyberShort": "Cybersicherheits-Fachkraft"
     },
     "it": {
       "skip": "Vai al contenuto",
@@ -251,8 +227,6 @@
       "visit": "Visita",
       "suiteTagline": "Una suite di app minimali per desktop e mobile.",
       "suiteLicense": "Gratuita e open source sotto la licenza MIT. Senza pubblicità e senza tracciamento.",
-      "contact": "Contatto",
-      "apps": "APP",
       "appBooks": "Libri",
       "appCalculator": "Calcolatrice",
       "appCalendar": "Calendario",
@@ -266,17 +240,15 @@
       "appRecorder": "Registratore",
       "appCinema": "Cinema",
       "appMaps": "Mappe",
+      "comingSoon": "Prossimamente",
       "extraApps": "App aggiuntive",
       "appGames": "Giochi",
-      "appHome": "Inizio",
+      "appHome": "Home",
       "appKeyboard": "Tastiera",
+      "notFound": "Pagina non trovata",
+      "notFoundText": "Questa pagina non esiste.",
+      "backHome": "Torna a lrpsec.com",
       "identity": "Identità",
-      "name": "Nome",
-      "alias": "Alias",
-      "roleLabel": "Ruolo",
-      "founder": "Fondatore",
-      "founderOf": "Fondatore di",
-      "roleCyberShort": "Professionista della cybersicurezza"
     }
   };
 
@@ -332,8 +304,10 @@
     menu.innerHTML = "";
     ORDER.forEach(function (code) {
       var li = document.createElement("li");
+      li.setAttribute("role", "none");
       var btn = document.createElement("button");
       btn.type = "button";
+      btn.setAttribute("role", "menuitem");
       btn.setAttribute("data-lang", code);
       btn.setAttribute("lang", code);
       btn.textContent = NAME[code];
@@ -346,12 +320,34 @@
       var open = menu.hidden;
       menu.hidden = !open;
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        var on = menu.querySelector('[aria-current="true"]') || menu.querySelector("button");
+        if (on) on.focus();
+      }
+    });
+    toggle.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        menu.hidden = false;
+        toggle.setAttribute("aria-expanded", "true");
+        var items = menu.querySelectorAll("button");
+        var target = e.key === "ArrowDown" ? items[0] : items[items.length - 1];
+        if (target) target.focus();
+      }
+    });
+    menu.addEventListener("keydown", function (e) {
+      var items = Array.prototype.slice.call(menu.querySelectorAll("button"));
+      var i = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      if (e.key === "Home") { e.preventDefault(); items[0].focus(); }
+      if (e.key === "End") { e.preventDefault(); items[items.length - 1].focus(); }
+      if (e.key === "Tab") { closeMenu(); }
     });
     document.addEventListener("click", function (e) { if (!menu.hidden && !menu.parentNode.contains(e.target)) closeMenu(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { closeMenu(); toggle.focus(); } });
   }
   window.lrpsecT = t;
-  window.lrpsecLang = function () { return current; };
   buildMenu();
   apply(current, false);
 })();

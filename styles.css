@@ -25,7 +25,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-h1, h2, h3, p, ul, figure, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, ul, figure { margin: 0; padding: 0; }
 ul { list-style: none; }
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -80,7 +80,7 @@ img { max-width: 100%; }
 .role { white-space: nowrap; max-width: 100%; }
 .photo { border: 1px solid var(--ink); background: #FFFFFF; aspect-ratio: 1 / 1; overflow: hidden; }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; background: #FFFFFF; }
-.bare-logo { display: block; flex: 0 0 auto; }
+.suite-logo { display: block; flex: 0 0 auto; }
 .app-icon {
   display: block;
   flex: 0 0 auto;
@@ -105,7 +105,7 @@ main { display: block; }
 .identity { padding-top: 28px; }
 .sec-top {
   display: flex; justify-content: space-between; gap: 12px;
-  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
   border-top: 1px solid var(--ink); padding-top: 10px; margin-bottom: 26px;
 }
 .identity-grid {
@@ -134,7 +134,7 @@ main { display: block; }
 .project-title a { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
 /* Brutalist Suite link: red underline on hover/focus */
 .project-title a:hover, .project-title a:focus-visible { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
-.bare-logo { width: 34px; height: 34px; }
+.suite-logo { width: 34px; height: 34px; }
 .tagline { margin-top: 12px; font-size: 16px; }
 .license { margin-top: 6px; font-size: 16px; }
 
@@ -155,7 +155,8 @@ main { display: block; }
 .app-grid li:nth-child(-n+7) { border-bottom: 1px solid var(--ink); }
 .app-grid li:nth-child(8) { grid-column: 2 / span 2; }
 .app-grid .app-icon { width: 32px; height: 32px; }
-.app-grid .app-name { font-size: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-grid .app-name { font-size: 12px; max-width: 100%; text-align: center; overflow-wrap: break-word; hyphens: auto; }
+.app-grid li.soon .app-name, .app-grid li.soon .app-platform { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
 
 .link-list { margin-top: 4px; }
 .link-list li { border-bottom: 1px solid var(--ink); }
@@ -165,11 +166,9 @@ main { display: block; }
 }
 .link-list a:hover { text-decoration: none; }
 .link-list a:hover .link-name { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
-.link-list .idx { font-size: 12px; letter-spacing: 0.06em; }
 .link-list .link-handle { font-size: 16px; }
 .link-list .arrow { text-align: right; color: var(--red); }
 
-.contact-mail { display: inline-block; margin-top: 20px; font-size: 40px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 
 footer {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -198,7 +197,7 @@ footer a:hover { text-decoration: underline; text-decoration-color: var(--red); 
   .photo { width: min(240px, 100%); justify-self: start; }
   .project-grid { grid-template-columns: 1fr; gap: 18px; margin-top: 16px; }
   .project-title { font-size: 24px; }
-  .bare-logo { width: 28px; height: 28px; }
+  .suite-logo { width: 28px; height: 28px; }
   .tagline { font-size: 15px; }
   .license { font-size: 15px; }
   /* Mobile: 4 + 3 + 3 + 3 staggered. 8 half-columns; each icon spans 2.
@@ -222,7 +221,6 @@ footer a:hover { text-decoration: underline; text-decoration-color: var(--red); 
   .app-grid .app-name { font-size: 11px; }
   .link-list a { grid-template-columns: 1fr auto 20px; padding: 12px 0; font-size: 17px; }
   .link-list .link-handle { font-size: 13px; }
-  .contact-mail { margin-top: 14px; font-size: 22px; }
   footer { padding: 16px var(--pad); font-size: 12px; }
 }
 
@@ -235,9 +233,6 @@ footer a:hover { text-decoration: underline; text-decoration-color: var(--red); 
 .visit:hover span[aria-hidden] { color: #FFFFFF; }
 .project-title a { text-decoration: none; }
 .app-grid { border-top: 2px solid var(--ink); }
-.link-list .idx { color: var(--red); }
-.contact-mail { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.contact-mail:hover, .contact-mail:focus-visible { color: var(--red); text-decoration-color: var(--red); }
 .project-title a:hover, .project-title a:focus-visible { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
 
 /* Extra apps */
@@ -251,3 +246,48 @@ footer a:hover { text-decoration: underline; text-decoration-color: var(--red); 
 .app-grid.extra-grid li:nth-child(n)::after { content: none; display: none; }
 .app-grid.extra-grid li + li { border-left: 1px solid var(--ink); }
 .extra-grid .app-platform { font-size: 11px; line-height: 1.3; color: var(--ink); max-width: 100%; text-align: center; }
+
+/* Tablets: stack the project text above the app grid so every app name fits in full */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .project-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+/* Very narrow widths (200% zoom on a phone): let rows wrap instead of overflowing */
+@media (max-width: 280px) {
+  :root { --pad: 10px; }
+  .masthead { padding: 14px 10px; gap: 8px; }
+  .sec-label { flex-wrap: wrap; }
+  .project-title { font-size: 20px; }
+  .project-title a { white-space: normal; }
+  .link-list a { grid-template-columns: minmax(0, 1fr) auto 16px; gap: 6px; }
+  .link-list .link-handle { font-size: 12px; }
+  footer { flex-wrap: wrap; }
+}
+
+/* Not found page */
+.notfound { padding: 56px var(--pad) 80px; }
+.notfound h1 { font-size: clamp(36px, 6vw, 72px); line-height: 1; font-weight: 400; }
+.notfound p { margin-top: 16px; font-size: 18px; }
+.notfound .visit { display: inline-block; margin-top: 24px; }
+
+/* Touch targets: at least 44 x 44 px at 768 px and below, hit area only (look unchanged) */
+@media (max-width: 768px) {
+  .lang-btn, .theme-btn, .visit, .project-title a, footer a, .skip { position: relative; }
+  .lang-btn::after, .theme-btn::after, .visit::after, .project-title a::after, footer a::after {
+    content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+  .lang-menu button { min-height: 44px; }
+  .link-list a { min-height: 44px; }
+}
+
+/* Print: always dark text on white, even when the dark theme is active */
+@media print {
+  :root, [data-theme="WHITE"], [data-theme="BLACK"] { --paper: #FFFFFF; --ink: #000000; color-scheme: light; }
+  html, body, .masthead { background: #FFFFFF !important; color: #000000 !important; }
+  .masthead { position: static; }
+}
+
+/* Below 300 px: keep PETRUCCELLI inside the viewport */
+@media (max-width: 299px) { .fullname { font-size: 13.5vw; } }
+.extra-grid .app-platform, .app-grid li.soon .app-platform { overflow-wrap: anywhere; }

@@ -43,5 +43,4 @@
   document.documentElement.addEventListener("lrpsec-lang", fitRole);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRole);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fitRole); else fitRole();
-  window.lrpsecFitRole = fitRole;
 })();

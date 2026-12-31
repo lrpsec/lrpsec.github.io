@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | LRPSEC</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Cybersecurity Professional | Founder of Brutalist Suite">
+    <meta property="og:title" content="Lucas Petruccelli | LRPSEC">
+  <meta property="og:description" content="Cybersecurity Professional | Founder of Brutalist Suite">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LRPSEC">
+  <meta property="og:image" content="https://lrpsec.com/apple-touch-icon.png">
+  <meta property="og:image:alt" content="LRPSEC">
+  <meta property="og:image:width" content="180">
+  <meta property="og:image:height" content="180">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Lucas Petruccelli | LRPSEC">
+  <meta name="twitter:description" content="Cybersecurity Professional | Founder of Brutalist Suite">
+  <meta name="twitter:image" content="https://lrpsec.com/apple-touch-icon.png">
+  <meta name="twitter:image:alt" content="LRPSEC">
+  <meta name="theme-color" content="#FFFFFF" id="theme-color">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Lucas Petruccelli",
+    "alternateName": "LRPSEC",
+    "url": "https://lrpsec.com/",
+    "description": "Cybersecurity Professional | Founder of Brutalist Suite",
+    "email": "mailto:business@lrpsec.com",
+    "sameAs": [
+      "https://www.instagram.com/lrpsec/",
+      "https://x.com/lrpsec",
+      "https://github.com/lrpsec"
+    ]
+  }
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" as="font" href="/fonts/ChakraPetch-Regular.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      var KEY = "lrpsec-theme";
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      var theme = (saved === "WHITE" || saved === "BLACK") ? saved
+                : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "BLACK" : "WHITE");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body class="swiss">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="masthead">
+    <span class="site-title">LRPSEC</span>
+      <div class="tools">
+        <div class="lang">
+          <button type="button" class="lang-btn" id="lang-toggle" aria-expanded="false" aria-controls="lang-menu" aria-haspopup="true" data-i18n-aria="language" aria-label="Language"><span id="lang-current">EN</span><span class="caret" aria-hidden="true">▾</span></button>
+          <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" data-i18n-aria="theme" aria-label="Theme">
+          <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.8"/></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+  </header>
+
+  <main id="main" class="notfound">
+    <h1 data-i18n="notFound">Page not found</h1>
+    <p data-i18n="notFoundText">This page does not exist.</p>
+    <a class="visit" href="/"><span data-i18n="backHome">Back to lrpsec.com</span> <span aria-hidden="true">→</span></a>
+  </main>
+
+  <footer>
+    <p>(C) 2027 <a href="https://lrpsec.com/">LRPSEC</a></p>
+    <a href="mailto:business@lrpsec.com">business@lrpsec.com</a>
+  </footer>
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
